@@ -126,6 +126,13 @@ private fun buildFraunhoferCpgGraph(
     val nodes = linkedMapOf<String, GraphNode>()
     val edges = linkedSetOf<GraphEdge>()
 
+    // A function without calls can first appear as a generic DFG neighbour.
+    // Seed its authoritative declaration before putIfAbsent inserts references,
+    // so a valid CALLS endpoint cannot retain the incidental "dfg" kind.
+    functions.forEach { function ->
+        val functionNode = function.toGenericGraphNode("function")
+        nodes[functionNode.id] = functionNode
+    }
     calls.forEach { call -> addCallSubgraph(call, nodes, edges) }
     addCallGraphEdges(calls, functions, nodes, edges)
 

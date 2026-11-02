@@ -1,5 +1,9 @@
 # Research protocol: Python key-origin evidence
 
+The [2 November checkpoint](research/OUTREACH-CHECKPOINT-2026-11-02.md) records
+constructed paired controls, an exporter correction and source-inspection notes
+on unresolved development sites. Independent references remain pending.
+
 ## Decision and scope
 
 The first study targets **Python** and **key-material origin claims** at

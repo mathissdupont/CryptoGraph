@@ -1,0 +1,592 @@
+{
+  "kind": "constructed_development_controls_not_independent_accuracy",
+  "analysis_model": "python-key-origin-subset-v0.2",
+  "base_family_count": 3,
+  "variant_count": 24,
+  "independent_review": "pending",
+  "scope": "Three authored base families, eight variants each. Construction expectations are not independently reviewed ground truth; variants are not independent samples. No reserved origin analysis ran.",
+  "before": {
+    "source_only": {
+      "constructed_agreement": 18,
+      "abstained": 6
+    },
+    "ast_calls": {
+      "constructed_agreement": 24
+    },
+    "cpg_calls": {
+      "constructed_agreement": 20,
+      "abstained": 4
+    }
+  },
+  "after": {
+    "source_only": {
+      "constructed_agreement": 18,
+      "abstained": 6
+    },
+    "ast_calls": {
+      "constructed_agreement": 24
+    },
+    "cpg_calls": {
+      "constructed_agreement": 22,
+      "abstained": 2
+    }
+  },
+  "before_raw_record_sha256": "79046a8087a84114aa11ba63c118aa57ec3b6d20d32f6ac75883bb48320da48b",
+  "after_raw_record_sha256": "e2f1d286903c3ad79c904d3a641688caebe5bfd6e617fa19854f28b3712186af",
+  "before_runner_sha256": "b555c05fa10f605ceb775e05e4e7b8483f46287d8f83ca225f652aff7f358306",
+  "before_exporter_sha256": "d8f2e7c2c0f6bf2a6628a497d49c77ae1828bff7041563e8b83f290a1ff3e486",
+  "after_exporter_sha256": "34630b5091d19dfd0441e0976590907e20d4fc525e9e98819db825944a7b7908",
+  "after_method_sha256": {
+    "scripts/run-key-origin-controls.py": "28757b112dab914bc25427d454a7127b6d722b5b31df8a4b806c0a46fe228952",
+    "src/cryptograph/__init__.py": "539b171a2a43d894cb18f5a4913113419e097d5efe55be4b7ee01893b3b507e6",
+    "src/cryptograph/algorithm_normalizer.py": "429727e1e1a16209ce2b7d8e3923a8bc197856d62b7b6e2cc7cd1ad5cae25efd",
+    "src/cryptograph/api_mappings.py": "f31e49cebd49cccf532be09ca0abb30591d24c6ce3e21f71bfa55fe3ae76af03",
+    "src/cryptograph/asset_classifier.py": "2b167095fcd9e186d4e6904f65d914b8727db05447a972e825bcf57a4e409c3b",
+    "src/cryptograph/ast_lite.py": "17f08660feb91a28cb389826bc03a8279c108acb665e2133418a757a43142a47",
+    "src/cryptograph/c_cpp_lite.py": "5162f93d6c302768f189a1acedd3a79fdc700f55356ca8b493832903a7f4f621",
+    "src/cryptograph/cbom.py": "f8280785f6b8e86ea6b011a83be44ed059332a8d9ffe8af6e1b895fae3ebda61",
+    "src/cryptograph/cbom_builder.py": "933d9417a4f1283f36bc28c57657792b95c890ef2751649f05b441293e0da40b",
+    "src/cryptograph/cbom_builder_v2.py": "85255f386888cd46ebaa57ef9f662dbb679de7e621a1e636c89c40cf158eaadf",
+    "src/cryptograph/context_extractor.py": "477c47635f7743cd979d1cf9bd0a4f007e24ed0a12156dc1af28ce030dceb1d8",
+    "src/cryptograph/cpg_loader.py": "f819efa78b6e65564303e6e9825b8f165a6bb04cc8387c0a7aa8d0b915eca42c",
+    "src/cryptograph/cpg_visualizer.py": "0988bc95cf22bd702b61d69e99599b06149fe97bb31a73db8a9abe9d631752c8",
+    "src/cryptograph/crypto_matcher.py": "8ae20e11acedde525f9de12b07858d3b44b39a30bb9e62322606e37d87bba540",
+    "src/cryptograph/crypto_matcher_v2.py": "c18a9fbb71f70a0aecd585e8d96ab18768a88d411f91e8741ace8b207f1db1dd",
+    "src/cryptograph/cyclonedx_cbom.py": "57bc0f08763775962b3adf5612324f34fa6fe5834747c0df11f2354d5b30ff9e",
+    "src/cryptograph/dfg_probe.py": "3a46094643d3c64cc979b09b6b3c200742e72e26e5aaac2f97e1e7fcc19827ea",
+    "src/cryptograph/flow_analyzer.py": "bfbcbef5d8a728d52c079e0cc31e5641ec076568f36e3264a2eec180a445ffce",
+    "src/cryptograph/inference_explainer.py": "9a4a44ce81462d1446d859063c24cc13a5d8615e72c5ce3141bf967036d9fc3b",
+    "src/cryptograph/key_effects.py": "c09dee0c8d9987893889fb50645953f2b172f5977f558440f17af2fbafa4875e",
+    "src/cryptograph/key_origin.py": "0f996ee5939ccbb1fdec983e4c397b7e3ab7f4947f80a45449c216fff248de11",
+    "src/cryptograph/langdetect.py": "59b3086f057e603a23c45f8dff995ec055bec113717a37bd2cd85a7534b3b7a1",
+    "src/cryptograph/llm_labeling.py": "56b25642505dcd358bc7cf96f4ea005b63e359b562d63a11037660609910d64e",
+    "src/cryptograph/main.py": "d682479e64d61a136655f6195b36cff3a4349950c92bc7379c74aa0c158dcd39",
+    "src/cryptograph/manifest.py": "1dbb29bb30587bb73989d533f54461ada148ba0452a5edce256437a37e29a4e1",
+    "src/cryptograph/models.py": "947e24f6a79aab240b2fb8e441e11640b520e44d76f25b72484af17c99e62e84",
+    "src/cryptograph/orchestrator.py": "191788fef5eae3845f80832e02522670ea2bd877a4c95099dcd50d74c970859a",
+    "src/cryptograph/report_builder.py": "80d83155cb8af0b9e9c6e119904a01f3040e1bd5933c0d5c71505456c7b5d4e6",
+    "src/cryptograph/research_baselines.py": "94559379aa9f82c33e96bd8c667f3ef0fceaa14cee9f618a91040d7584d2e78c",
+    "src/cryptograph/research_corpus.py": "eea9ecc5db8864df73ebd3f57282b2ab02daf6335722fc8a8b13c98db3e82e73",
+    "src/cryptograph/research_eval.py": "a67b815ea0d09a2bf193a0115a80fc91b2b5d736eedad47defb464abd4f879cd",
+    "src/cryptograph/research_freeze.py": "9a5a1fbe3699edb068c443417bd0bee65eec8d33af3575ea94240390808a6958",
+    "src/cryptograph/research_inventory.py": "8f0be4ff4bf857d021d989ad9198e7dc055f5578211169eef78c049ed3c0756b",
+    "src/cryptograph/research_review.py": "7485e8862228ddf0c854bc69e2f5650be33f1bdab5505b429eea9c1afcc8d21d",
+    "src/cryptograph/risk_engine.py": "a7ebb3fc5464078ece4c96d3edf1a35f1b5534a78d42a25db7f7e0b5585aba89",
+    "src/cryptograph/ruby_lite.py": "c2979c6c37ca3a3f03699c168b1b1c43ea4a3b7fce7f50085a06401cae89038e",
+    "src/cryptograph/rule_engine.py": "ffd1539923f22160e7a1b11a6bbc2bfe16bdd283573c68988c2bbd5e3f778f96",
+    "src/cryptograph/utils.py": "212cce4031fe61e81e178867c42195f0c274ee205a3a256ee1500b00a2764d47",
+    "tools/fraunhofer-exporter/src/main/kotlin/io/cryptograph/exporter/Main.kt": "d10a61edb08bc3b67973459bae7ab9f96500d4bb4d745b30777abf8284cd6e7a",
+    "tools/fraunhofer-exporter/build.gradle.kts": "a8d9258bfea127bb7697d792f9e158495be338d8a62c449f3582d8882f4c0b3d",
+    "pyproject.toml": "5045fe99610de9f242e3aa09a27b92619c6bcc337dc19918b02c67e8c77a6a7e"
+  },
+  "cases": [
+    {
+      "case_id": "literal__base",
+      "base_family": "literal",
+      "variant": "base",
+      "source_sha256": "c1cd23e3b9e3ffdeb5f34ec31d54c3cd16bbbc7abdfc35c353917d588a70e9e6",
+      "constructed_expected_origins": [
+        "literal"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "literal__rename",
+      "base_family": "literal",
+      "variant": "rename",
+      "source_sha256": "94cdaaeb4fc404daba5626c138c2cc539a7937c28f97fa1657c063bc8e269267",
+      "constructed_expected_origins": [
+        "literal"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "literal__alias",
+      "base_family": "literal",
+      "variant": "alias",
+      "source_sha256": "50039c695f08a1497e669ad1d6b837b0124fd2762f5f8018668c96451762524f",
+      "constructed_expected_origins": [
+        "literal"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "literal__identity_wrapper",
+      "base_family": "literal",
+      "variant": "identity_wrapper",
+      "source_sha256": "bf2df2f39d5d3b896615459339c8852b42019a1e95d66477efc71276ec575c33",
+      "constructed_expected_origins": [
+        "literal"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "abstained",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "abstained"
+      },
+      "after": {
+        "source_only": "abstained",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "literal__producer_wrapper",
+      "base_family": "literal",
+      "variant": "producer_wrapper",
+      "source_sha256": "f153452078a5de60a9409fcddc6e24be6d13a982fe1a938984e1cdb9d26f479d",
+      "constructed_expected_origins": [
+        "literal"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "abstained",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "abstained"
+      },
+      "after": {
+        "source_only": "abstained",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "literal__unrelated_rng",
+      "base_family": "literal",
+      "variant": "unrelated_rng",
+      "source_sha256": "c794d0190f706c9c47fb9d9edae11782a528889f95ccbb08de38b09333a1b20d",
+      "constructed_expected_origins": [
+        "literal"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "literal__overwrite_after_sink",
+      "base_family": "literal",
+      "variant": "overwrite_after_sink",
+      "source_sha256": "4b8cee84610c29ee6e8ec7febfd3e5f66c3a6714e57a2d4ff685be667f409672",
+      "constructed_expected_origins": [
+        "literal"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "literal__overwrite_before_sink",
+      "base_family": "literal",
+      "variant": "overwrite_before_sink",
+      "source_sha256": "5ecb6d1ba2aa30982ceaebf11610a89a1e57aa464070e77e32653c40287f2359",
+      "constructed_expected_origins": [
+        "csprng_api"
+      ],
+      "pair_relation": "origin_changes",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "csprng_api__base",
+      "base_family": "csprng_api",
+      "variant": "base",
+      "source_sha256": "22f9c4444ab11b1932733442abf7e1e26e1821e48a4715085cabd25c3c176a18",
+      "constructed_expected_origins": [
+        "csprng_api"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "csprng_api__rename",
+      "base_family": "csprng_api",
+      "variant": "rename",
+      "source_sha256": "b6b66f24153643ca53fb64607c63293296060d04853ab5f89d3f016c9542a4de",
+      "constructed_expected_origins": [
+        "csprng_api"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "csprng_api__alias",
+      "base_family": "csprng_api",
+      "variant": "alias",
+      "source_sha256": "8423605435042dafb6364756ff9ddf281b026300d1f21e1f48b8d96cb24871ea",
+      "constructed_expected_origins": [
+        "csprng_api"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "csprng_api__identity_wrapper",
+      "base_family": "csprng_api",
+      "variant": "identity_wrapper",
+      "source_sha256": "6a4e69966ece860d8b36fa8a1c0ccd5681d6d72d0c284caa4a266aec12a1f35e",
+      "constructed_expected_origins": [
+        "csprng_api"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "abstained",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "abstained"
+      },
+      "after": {
+        "source_only": "abstained",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "abstained"
+      },
+      "remaining_cpg_reasons": [
+        "wrapper_binding_or_call_edge_unavailable"
+      ]
+    },
+    {
+      "case_id": "csprng_api__producer_wrapper",
+      "base_family": "csprng_api",
+      "variant": "producer_wrapper",
+      "source_sha256": "b68a23aaf7232a13abf02be50ca40ee60bd4723480587ed2a32d8f2c99414e0b",
+      "constructed_expected_origins": [
+        "csprng_api"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "abstained",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "abstained",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "csprng_api__unrelated_rng",
+      "base_family": "csprng_api",
+      "variant": "unrelated_rng",
+      "source_sha256": "7a6246253955968e853933507194cf200a3f33d5eceaa19d23fe879af08c31a1",
+      "constructed_expected_origins": [
+        "csprng_api"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "csprng_api__overwrite_after_sink",
+      "base_family": "csprng_api",
+      "variant": "overwrite_after_sink",
+      "source_sha256": "17f31f30c05772581c029c420c24923d3596028558f100859b406651199a2a61",
+      "constructed_expected_origins": [
+        "csprng_api"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "csprng_api__overwrite_before_sink",
+      "base_family": "csprng_api",
+      "variant": "overwrite_before_sink",
+      "source_sha256": "526393b32e3aef8decda312e8b0bd3b0e6787bc90cd53ac1a097ce14999b8ce2",
+      "constructed_expected_origins": [
+        "literal"
+      ],
+      "pair_relation": "origin_changes",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "external_configuration__base",
+      "base_family": "external_configuration",
+      "variant": "base",
+      "source_sha256": "c92df4aa54d40143047a7e125704268bca988e829fbd5ce3244faf80d06f762a",
+      "constructed_expected_origins": [
+        "external_configuration"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "external_configuration__rename",
+      "base_family": "external_configuration",
+      "variant": "rename",
+      "source_sha256": "9aef4b6f1c902a8f8470ab87eb54ed03714d4f0c8b852678f53e458a93ec077e",
+      "constructed_expected_origins": [
+        "external_configuration"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "external_configuration__alias",
+      "base_family": "external_configuration",
+      "variant": "alias",
+      "source_sha256": "bcdcab0f1701591c22b19060cff87330876de31a2b41eaa65bd14555ad421d67",
+      "constructed_expected_origins": [
+        "external_configuration"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "external_configuration__identity_wrapper",
+      "base_family": "external_configuration",
+      "variant": "identity_wrapper",
+      "source_sha256": "a5d5da4314379d65836b90a23348f34ae7c2d5e50e65828b85fe409866f6acf2",
+      "constructed_expected_origins": [
+        "external_configuration"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "abstained",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "abstained"
+      },
+      "after": {
+        "source_only": "abstained",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "abstained"
+      },
+      "remaining_cpg_reasons": [
+        "wrapper_binding_or_call_edge_unavailable"
+      ]
+    },
+    {
+      "case_id": "external_configuration__producer_wrapper",
+      "base_family": "external_configuration",
+      "variant": "producer_wrapper",
+      "source_sha256": "71c4a9893c6e9a51d3fad096715ca93dfd0297123ab089b0da2c4579a313475e",
+      "constructed_expected_origins": [
+        "external_configuration"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "abstained",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "abstained",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "external_configuration__unrelated_rng",
+      "base_family": "external_configuration",
+      "variant": "unrelated_rng",
+      "source_sha256": "0c976edd8f1f206d8d273977ee04bd8c8114a6a64684f34336adbc7b1f105aa7",
+      "constructed_expected_origins": [
+        "external_configuration"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "external_configuration__overwrite_after_sink",
+      "base_family": "external_configuration",
+      "variant": "overwrite_after_sink",
+      "source_sha256": "205a4b89402520329a33a327c272bd66dea65e0649b56952200921d3fa923e78",
+      "constructed_expected_origins": [
+        "external_configuration"
+      ],
+      "pair_relation": "origin_preserved",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    },
+    {
+      "case_id": "external_configuration__overwrite_before_sink",
+      "base_family": "external_configuration",
+      "variant": "overwrite_before_sink",
+      "source_sha256": "8cc1622fc068ad6e1b1e498145e77af982ad09ab9417eeee7673bc7577552ed3",
+      "constructed_expected_origins": [
+        "literal"
+      ],
+      "pair_relation": "origin_changes",
+      "before": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "after": {
+        "source_only": "constructed_agreement",
+        "ast_calls": "constructed_agreement",
+        "cpg_calls": "constructed_agreement"
+      },
+      "remaining_cpg_reasons": []
+    }
+  ]
+}

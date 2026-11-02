@@ -20,6 +20,7 @@ Start with the [project README](../README.md). The current reading path is:
 16. [First human source review, Turkish](research/USER-REVIEW-TR.md): four-case author training and the independent-review workflow.
 17. [Method integrity audit](research/METHOD-AUDIT-2026-10-30.md): source semantics, failure isolation, review auditing and remaining publication gates.
 18. [Model v0.2 coverage fixes](research/COVERAGE-FIXES-2026-10-30.md): conditional imports, binding-effect summaries, matched real-source observations and explicit model assumptions.
+19. [Research progress checkpoint](research/OUTREACH-CHECKPOINT-2026-11-02.md): paired controls, an exporter correction, all 18 unresolved contexts and current review limits.
 
 ## Historical notes
 

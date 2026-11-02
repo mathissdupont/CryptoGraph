@@ -63,7 +63,8 @@ password-derived keys remain unresolved. This is conditional model coverage,
 not reviewed semantic accuracy. The zero-primary-candidate library project
 remains in the population rather than being dropped.
 
-See the [current development machine record](development-observations-model-v2.json),
+See the [current development machine record](development-observations-exporter-fix-2026-11-02.json),
+[previous v0.2 record](development-observations-model-v2.json),
 [last v0.1 record](development-observations-method2.json)
 and [first record](development-observations.json) for per-site
 reasons, actual backends, source/code hashes and raw-artifact fingerprints.

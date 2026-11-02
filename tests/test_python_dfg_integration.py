@@ -44,3 +44,23 @@ def test_nested_python_aes_constructor_has_an_authoritative_call_anchor(context)
     assert result['status']=='observed'
     assert next(node for node in graph.nodes if node.id==result['target_node']).kind=='call'
     assert analyze_key_origins(path,graph)[0].origins==['csprng_api']
+
+
+@pytest.mark.parametrize('helper', ['def helper():\n    return b"0123456789abcdef"\n',
+                                    'def helper(value):\n    return value\n'])
+def test_source_function_kind_survives_earlier_dfg_reference(tmp_path, helper):
+    source=tmp_path/'function_kind.py'
+    argument='helper()' if 'helper()' in helper else 'helper(b"0123456789abcdef")'
+    source.write_text('import os\nfrom Crypto.Cipher import AES\n'+helper+
+        f'def entry():\n    key={argument}\n    return AES.new(key,AES.MODE_ECB)\n',encoding='utf-8')
+    graph=load_graph(source,'fraunhofer-strict')
+    nodes={node.id:node for node in graph.nodes}
+    witnesses=[edge for edge in graph.edges if edge.kind=='CALLS'
+               and nodes[edge.source].name.rsplit('.',1)[-1]=='entry'
+               and nodes[edge.target].name.rsplit('.',1)[-1]=='helper']
+    assert witnesses, [(nodes[edge.source].name,nodes[edge.source].kind,nodes[edge.target].name,nodes[edge.target].kind)
+                       for edge in graph.edges if edge.kind=='CALLS']
+    assert all(nodes[edge.target].kind=='function' for edge in witnesses)
+    claim,=analyze_key_origins(source,graph)
+    assert claim.origins==['literal'] and claim.status=='resolved'
+    assert claim.graph_features_used==['CALLS']

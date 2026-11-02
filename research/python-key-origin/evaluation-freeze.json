@@ -1,7 +1,7 @@
 {
   "status": "methods_and_reserved_candidate_snapshot_only",
   "analysis_model": "python-key-origin-subset-v0.2",
-  "generated_at": "2026-10-31T13:27:49.952170+00:00",
+  "generated_at": "2026-11-02T11:57:01.714930+00:00",
   "scope": "Snapshot after development experiments and nominal reserved indexing; not a preregistration, reviewed test set or completed evaluation.",
   "reserved_origin_analysis_executed": false,
   "independent_review": "pending",
@@ -34,7 +34,7 @@
     "config/rules_v2.typescript.json": "0c73816648cf35595554fae0d94abbaaf040cd74190569a5223e5d3d70481d67",
     "config/source_sinks.json": "441fb0f84e7537cc1107ec0e60bb4af99d559ad82f22aec5b70f979faf007043",
     "Dockerfile": "21e5329d2822183d2def615b18f0d9a16ace92822a1d0baf504edb02e617eaef",
-    "docs/RESEARCH.md": "322d244b80d71c0b0f230ef1e208f3762abc68f98a5cd45b787a8ffbe999f18b",
+    "docs/RESEARCH.md": "92e6c3477399993ba5b977acc537d199036036c3750958123ef183c1a9c5383e",
     "pyproject.toml": "257567fa795f4e20e031eaf159bfa386d48741e7455c1644d26e0c72fcf1bffe",
     "requirements.txt": "cd2ac527f30b59c8ee70a3afad47e5bcb2c973111a174a9b67d552867a54deab",
     "research/python-key-origin/claim.schema.json": "d84eb66173b0dca7d4967fb8c7f90b17472e1b24224bf5a6ec6af0881bf2ada1",
@@ -46,6 +46,7 @@
     "research/python-key-origin/reserved-corpus.json": "4f0986ed3cb9da3daec836d525b4cf5a99352d6ccba633b719dc66c309c22bf5",
     "scripts/acquire-key-origin-corpus.py": "67afa138f2182c52da23bd21b5645d211c4ca5847de6e3cbf24581421513feb7",
     "scripts/audit-key-origin-reviews.py": "8f788d7955cee614fc280adf10cb4a27f95a7637c08a4bbf4781badff5117a23",
+    "scripts/audit-key-origin-triage.py": "e37f22007e647a2f2590f835876771a79abaa77cc0e52aad4a9b3057313387a8",
     "scripts/capture-key-origin-checkpoint.py": "ddfef1a9a2c62825f7348f3d9fdca29b752cfcef541d6c456113592f2f04e6b2",
     "scripts/check-key-origin-freeze.py": "207227af65e0ee4aa24f9d85192ee4880ca7dacf035aed1eff850b231819b6e8",
     "scripts/freeze-key-origin-methods.py": "c71b1517bc2b2bd7c2caaa7b91597bea9d98deb0ae1b28a77c4af4492df80966",
@@ -55,6 +56,7 @@
     "scripts/render-key-origin-review.py": "ba8084feb536032693b815df22d1cf71942a7909d9244c4c5a31311448aba975",
     "scripts/report-expanded-key-origin.py": "4294df10c7c812b3bacbfec36b954ba7ae3aa699420fb4d43e8af057ff5a61af",
     "scripts/research-pilot.py": "eba10e7cc4866af0414227ac801fb8d1a797472e3442fdde498feb7bf6fbcea4",
+    "scripts/run-key-origin-controls.py": "28757b112dab914bc25427d454a7127b6d722b5b31df8a4b806c0a46fe228952",
     "scripts/run-key-origin-matrix.py": "82de0f3367b6de41d42b8fad3b279c737e3f639c5ed9d6b5d98f45fd0b94524c",
     "scripts/run-project-key-origin.py": "196f6f235a126bdc9dd07f8a26bf64c8aaece4d4462b627bc1f3cc384f95d351",
     "scripts/score-key-origin-abstain.py": "59f0c1f8c8b2f705a3fa7d728d62734d584ad9715fb518fffb0b24baa3a9f7c4",
@@ -99,6 +101,6 @@
     "src/cryptograph/utils.py": "218ae6c75bb7e91f13edd204afd16b2190859cf9b21b3ab5b9565846f504b049",
     "tools/fraunhofer-exporter/build.gradle.kts": "cc9a614a43d0bdd15f5b2a38a80d9b5b2dbae1ade78dcceca099a832dac5ec8d",
     "tools/fraunhofer-exporter/settings.gradle.kts": "e8104b13001d1fc9f65288a3c37e975bb14bb4d2a976451a9f2cbbdc752963fb",
-    "tools/fraunhofer-exporter/src/main/kotlin/io/cryptograph/exporter/Main.kt": "74ffd3f27e252b425fd3eb213d7fe7cdae7673a2fac1f196748dab6943126bda"
+    "tools/fraunhofer-exporter/src/main/kotlin/io/cryptograph/exporter/Main.kt": "e5b9952f5c8ac0b772d53bf93ee3b951d1d1944c748f27173007f68cc0768877"
   }
 }
