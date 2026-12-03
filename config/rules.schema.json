@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptograph.local/schemas/rules.schema.json",
+  "title": "CryptoGraph Rule Set",
+  "type": "object",
+  "required": ["rules"],
+  "additionalProperties": false,
+  "properties": {
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "required": ["id", "match", "risk", "priority", "actionable", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "preconditions": {
+          "$ref": "#/$defs/predicateObject"
+        },
+        "match": {
+          "$ref": "#/$defs/predicateObject"
+        },
+        "risk": {
+          "enum": ["info", "low", "medium", "high", "critical"]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "actionable": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "remediation": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "confidence": {
+          "enum": ["low", "medium", "high"]
+        },
+        "false_positive_risk": {
+          "enum": ["low", "medium", "high"]
+        },
+        "severity_basis": {
+          "type": "string"
+        },
+        "compliance_tags": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "references": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "predicateObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "api_name": {"type": "string"},
+        "api_name_in": {"$ref": "#/$defs/stringArray"},
+        "algorithm_in": {"$ref": "#/$defs/stringArray"},
+        "algorithm_not_in": {"$ref": "#/$defs/stringArray"},
+        "primitive": {"type": "string"},
+        "primitive_in": {"$ref": "#/$defs/stringArray"},
+        "operation_in": {"$ref": "#/$defs/stringArray"},
+        "provider_in": {"$ref": "#/$defs/stringArray"},
+        "mode_in": {"$ref": "#/$defs/stringArray"},
+        "mode_not_in": {"$ref": "#/$defs/stringArray"},
+        "padding_in": {"$ref": "#/$defs/stringArray"},
+        "key_size_less_than": {"type": "integer"},
+        "pbkdf2_iterations_less_than": {"type": "integer"},
+        "iterations_less_than": {"type": "integer"},
+        "numeric_argument_less_than": {"type": "integer"},
+        "argument_contains": {"type": "string"},
+        "argument_contains_any": {"$ref": "#/$defs/stringArray"},
+        "protocol_in": {"$ref": "#/$defs/stringArray"},
+        "has_string_literal_argument": {"type": "boolean"},
+        "has_literal_role_in": {"$ref": "#/$defs/stringArray"},
+        "source_classification_in": {"$ref": "#/$defs/stringArray"},
+        "guarded_by_condition": {"type": "boolean"},
+        "inside_loop": {"type": "boolean"},
+        "requires_companion_primitive": {"$ref": "#/$defs/stringArray"},
+        "missing_companion_primitive": {"$ref": "#/$defs/stringArray"},
+        "requires_companion_api": {"$ref": "#/$defs/stringArray"},
+        "missing_companion_api": {"$ref": "#/$defs/stringArray"},
+        "notes": {"type": "string"}
+      }
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 1
+    }
+  }
+}

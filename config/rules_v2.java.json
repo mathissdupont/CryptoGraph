@@ -1,115 +1,591 @@
 {
-  "language": "java",
-  "rules": [
-    {
-      "id": "JAVA_AES_ECB",
-      "preconditions": {},
-      "match": {"api_name_in": ["Cipher.getInstance"], "mode_in": ["ECB"]},
-      "risk": "critical",
-      "priority": 95,
-      "actionable": true,
-      "message": "AES ECB mode detected in Java; ECB leaks patterns and should not be used for confidential data.",
-      "remediation": "Use AES/GCM or AES/CTR+HMAC. Ensure unique IV/nonce management and authentication."
-    },
-    {
-      "id": "JAVA_AES_CBC_REQUIRES_AUTH",
-      "preconditions": {},
-      "match": {"api_name_in": ["Cipher.getInstance"], "mode_in": ["CBC"]},
-      "risk": "medium",
-      "priority": 78,
-      "actionable": true,
-      "message": "AES-CBC detected; encryption should be authenticated.",
-      "remediation": "Prefer AES-GCM. If CBC is required, enforce Encrypt-then-MAC and strict IV management."
-    },
-    {
-      "id": "JAVA_DEPRECATED_HASH",
-      "preconditions": {},
-      "match": {"api_name_in": ["MessageDigest.getInstance"], "algorithm_in": ["MD5", "SHA-1"]},
-      "risk": "high",
-      "priority": 90,
-      "actionable": true,
-      "message": "Deprecated hash algorithm detected (MD5 or SHA-1).",
-      "remediation": "Use SHA-256 or SHA-3 family for integrity checks; use appropriate KDFs for key derivation."
-    },
-    {
-      "id": "JAVA_RSA_SMALL_KEY",
-      "preconditions": {},
-      "match": {"api_name_in": ["KeyPairGenerator.getInstance"], "key_size_less_than": 2048},
-      "risk": "high",
-      "priority": 85,
-      "actionable": true,
-      "message": "RSA key size below 2048 bits detected.",
-      "remediation": "Use RSA with at least 2048 bits (prefer 3072+) or migrate to hybrid/PQC approaches."
-    },
-    {
-      "id": "JAVA_WEAK_PRNG",
-      "preconditions": {},
-      "match": {"api_name_in": ["Random", "ThreadLocalRandom"]},
-      "risk": "high",
-      "priority": 90,
-      "actionable": true,
-      "message": "Non-cryptographic PRNG used for cryptographic purposes.",
-      "remediation": "Use java.security.SecureRandom or other CSPRNG for key/nonce material."
-    },
-    {
-      "id": "JAVA_PBKDF2_LOW_ITERATIONS",
-      "preconditions": {},
-      "match": {"api_name_in": ["SecretKeyFactory", "PBEKeySpec"], "iterations_less_than": 100000},
-      "risk": "medium",
-      "priority": 76,
-      "actionable": true,
-      "message": "PBKDF2 iteration count appears low.",
-      "remediation": "Use at least 100k+ iterations and periodically re-evaluate per hardware baseline."
-    },
-    {
-      "id": "JAVA_SSL_VERSION",
-      "preconditions": {},
-      "match": {"api_name_in": ["SSLContext"], "protocol_in": ["SSLv3", "TLSv1.0", "TLSv1.1"]},
-      "risk": "high",
-      "priority": 85,
-      "actionable": true,
-      "message": "Weak SSL/TLS version detected (SSLv3, TLSv1.0, TLSv1.1 are deprecated).",
-      "remediation": "Use TLSv1.2 or TLSv1.3 for secure communication."
-    },
-    {
-      "id": "JAVA_SIGNATURE_WEAK_HASH",
-      "preconditions": {},
-      "match": {"api_name_in": ["Signature"], "algorithm_in": ["SHA1withRSA", "MD5withRSA"]},
-      "risk": "high",
-      "priority": 90,
-      "actionable": true,
-      "message": "Weak hash algorithm used in signature algorithm.",
-      "remediation": "Use SHA256withRSA, SHA256withECDSA, or stronger alternatives."
-    },
-    {
-      "id": "JAVA_RSA_PADDING_REVIEW",
-      "preconditions": {},
-      "match": {"api_name_in": ["Cipher.getInstance"], "argument_contains_any": ["RSA/ECB/PKCS1Padding"]},
-      "risk": "medium",
-      "priority": 72,
-      "actionable": true,
-      "message": "Legacy RSA PKCS#1 v1.5 encryption padding pattern detected.",
-      "remediation": "Prefer OAEP padding for RSA encryption/decryption operations."
-    },
-    {
-      "id": "JAVA_PQC_PUBLIC_KEY_MIGRATION",
-      "preconditions": {},
-      "match": {"primitive_in": ["asymmetric_encryption", "asymmetric_key_generation", "digital_signature"]},
-      "risk": "medium",
-      "priority": 68,
-      "actionable": true,
-      "message": "Classical public-key cryptography detected; prepare post-quantum migration plan.",
-      "remediation": "Adopt hybrid transition plans with ML-KEM/ML-DSA where policy allows."
-    },
-    {
-      "id": "JAVA_GENERIC_CIPHER",
-      "preconditions": {},
-      "match": {"api_name_in": ["Cipher.getInstance"]},
-      "risk": "info",
-      "priority": 30,
-      "actionable": false,
-      "message": "Generic cipher instance created; verify mode and algorithm are secure.",
-      "remediation": "Ensure transformation string specifies secure algorithm and mode (e.g., AES/GCM/NoPadding)."
-    }
-  ]
+    "language":  "java",
+    "rules":  [
+                  {
+                      "id":  "JAVA_AES_ECB",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Cipher.getInstance"
+                                                    ],
+                                    "mode_in":  [
+                                                    "ECB"
+                                                ]
+                                },
+                      "risk":  "critical",
+                      "priority":  95,
+                      "actionable":  true,
+                      "message":  "AES ECB mode detected in Java; ECB leaks patterns and should not be used for confidential data.",
+                      "remediation":  "Use AES/GCM or AES/CTR+HMAC. Ensure unique IV/nonce management and authentication.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_AES_CBC_REQUIRES_AUTH",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Cipher.getInstance"
+                                                    ],
+                                    "mode_in":  [
+                                                    "CBC"
+                                                ]
+                                },
+                      "risk":  "medium",
+                      "priority":  78,
+                      "actionable":  true,
+                      "message":  "AES-CBC detected; encryption should be authenticated.",
+                      "remediation":  "Prefer AES-GCM. If CBC is required, enforce Encrypt-then-MAC and strict IV management.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_DEPRECATED_HASH",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "MessageDigest.getInstance"
+                                                    ],
+                                    "algorithm_in":  [
+                                                         "MD5",
+                                                         "SHA-1"
+                                                     ]
+                                },
+                      "risk":  "high",
+                      "priority":  90,
+                      "actionable":  true,
+                      "message":  "Deprecated hash algorithm detected (MD5 or SHA-1).",
+                      "remediation":  "Use SHA-256 or SHA-3 family for integrity checks; use appropriate KDFs for key derivation.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_RSA_SMALL_KEY",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "KeyPairGenerator.getInstance"
+                                                    ],
+                                    "key_size_less_than":  2048
+                                },
+                      "risk":  "high",
+                      "priority":  85,
+                      "actionable":  true,
+                      "message":  "RSA key size below 2048 bits detected.",
+                      "remediation":  "Use RSA with at least 2048 bits (prefer 3072+) or migrate to hybrid/PQC approaches.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-326",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-326",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_WEAK_PRNG",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Random",
+                                                        "ThreadLocalRandom"
+                                                    ]
+                                },
+                      "risk":  "high",
+                      "priority":  90,
+                      "actionable":  true,
+                      "message":  "Non-cryptographic PRNG used for cryptographic purposes.",
+                      "remediation":  "Use java.security.SecureRandom or other CSPRNG for key/nonce material.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-330"
+                                          ],
+                      "references":  [
+                                         "CWE-330"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_PBKDF2_LOW_ITERATIONS",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "SecretKeyFactory",
+                                                        "PBEKeySpec"
+                                                    ],
+                                    "iterations_less_than":  100000
+                                },
+                      "risk":  "medium",
+                      "priority":  76,
+                      "actionable":  true,
+                      "message":  "PBKDF2 iteration count appears low.",
+                      "remediation":  "Use at least 100k+ iterations and periodically re-evaluate per hardware baseline.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-321"
+                                          ],
+                      "references":  [
+                                         "CWE-321"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_SSL_VERSION",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "SSLContext"
+                                                    ],
+                                    "protocol_in":  [
+                                                        "SSLv3",
+                                                        "TLSv1.0",
+                                                        "TLSv1.1"
+                                                    ]
+                                },
+                      "risk":  "high",
+                      "priority":  85,
+                      "actionable":  true,
+                      "message":  "Weak SSL/TLS version detected (SSLv3, TLSv1.0, TLSv1.1 are deprecated).",
+                      "remediation":  "Use TLSv1.2 or TLSv1.3 for secure communication.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-295",
+                                              "NIST-SP-800-52r2",
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-295",
+                                         "NIST-SP-800-52r2",
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_SIGNATURE_WEAK_HASH",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Signature"
+                                                    ],
+                                    "algorithm_in":  [
+                                                         "SHA1withRSA",
+                                                         "MD5withRSA"
+                                                     ]
+                                },
+                      "risk":  "high",
+                      "priority":  90,
+                      "actionable":  true,
+                      "message":  "Weak hash algorithm used in signature algorithm.",
+                      "remediation":  "Use SHA256withRSA, SHA256withECDSA, or stronger alternatives.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_RSA_PADDING_REVIEW",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Cipher.getInstance"
+                                                    ],
+                                    "argument_contains_any":  [
+                                                                  "RSA/ECB/PKCS1Padding"
+                                                              ]
+                                },
+                      "risk":  "medium",
+                      "priority":  72,
+                      "actionable":  true,
+                      "message":  "Legacy RSA PKCS#1 v1.5 encryption padding pattern detected.",
+                      "remediation":  "Prefer OAEP padding for RSA encryption/decryption operations.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_PQC_PUBLIC_KEY_MIGRATION",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "asymmetric_encryption",
+                                                         "asymmetric_key_generation",
+                                                         "digital_signature"
+                                                     ]
+                                },
+                      "risk":  "medium",
+                      "priority":  68,
+                      "actionable":  true,
+                      "message":  "Classical public-key cryptography detected; prepare post-quantum migration plan.",
+                      "remediation":  "Adopt hybrid transition plans with ML-KEM/ML-DSA where policy allows.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "PQC-MIGRATION"
+                                          ],
+                      "references":  [
+                                         "PQC-MIGRATION"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_GENERIC_CIPHER",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Cipher.getInstance"
+                                                    ]
+                                },
+                      "risk":  "info",
+                      "priority":  30,
+                      "actionable":  false,
+                      "message":  "Generic cipher instance created; verify mode and algorithm are secure.",
+                      "remediation":  "Ensure transformation string specifies secure algorithm and mode (e.g., AES/GCM/NoPadding).",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CRYPTOGRAPH"
+                                          ],
+                      "references":  [
+                                         "CRYPTOGRAPH"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_HARDCODED_CRYPTO_MATERIAL",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "symmetric_encryption",
+                                                         "authenticated_encryption",
+                                                         "asymmetric_encryption",
+                                                         "key_derivation",
+                                                         "message_authentication"
+                                                     ],
+                                    "has_literal_role_in":  [
+                                                                "key",
+                                                                "iv",
+                                                                "nonce",
+                                                                "salt"
+                                                            ]
+                                },
+                      "risk":  "high",
+                      "priority":  88,
+                      "actionable":  true,
+                      "message":  "Literal key, IV, nonce, or salt material detected in a cryptographic operation.",
+                      "remediation":  "Load secrets from a managed secret store, generate IVs/nonces per operation, and use unique random salts for KDF/password hashing.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-321"
+                                          ],
+                      "references":  [
+                                         "CWE-321"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_CBC_STATIC_IV",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "mode_in":  [
+                                                    "CBC"
+                                                ],
+                                    "has_literal_role_in":  [
+                                                                "iv",
+                                                                "nonce"
+                                                            ]
+                                },
+                      "risk":  "high",
+                      "priority":  87,
+                      "actionable":  true,
+                      "message":  "CBC mode appears to use a literal IV/nonce value.",
+                      "remediation":  "Generate a fresh unpredictable IV for every encryption and authenticate the ciphertext, or migrate to AEAD such as GCM.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-329",
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-329",
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_AEAD_STATIC_NONCE",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "mode_in":  [
+                                                    "GCM",
+                                                    "CTR",
+                                                    "CCM",
+                                                    "EAX",
+                                                    "SIV"
+                                                ],
+                                    "has_literal_role_in":  [
+                                                                "iv",
+                                                                "nonce"
+                                                            ]
+                                },
+                      "risk":  "high",
+                      "priority":  86,
+                      "actionable":  true,
+                      "message":  "AEAD or stream-like mode appears to use a literal nonce/IV.",
+                      "remediation":  "Ensure each encryption uses a unique nonce/IV under the same key; never reuse GCM/CTR nonces.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-329"
+                                          ],
+                      "references":  [
+                                         "CWE-329"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_RSA_PKCS1V15_PADDING_CONTEXT",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "padding_in":  [
+                                                       "PKCS1v15"
+                                                   ]
+                                },
+                      "risk":  "high",
+                      "priority":  82,
+                      "actionable":  true,
+                      "message":  "RSA PKCS#1 v1.5 padding detected from call context.",
+                      "remediation":  "Prefer OAEP for RSA encryption and modern signature schemes such as PSS where applicable.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_TLS_CERT_VALIDATION_DISABLED",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "argument_contains_any":  [
+                                                                  "SSL_VERIFY_NONE",
+                                                                  "CERT_NONE",
+                                                                  "verify_mode = OpenSSL::SSL::VERIFY_NONE",
+                                                                  "rejectUnauthorized: false",
+                                                                  "rejectUnauthorized=false",
+                                                                  "InsecureSkipVerify: true",
+                                                                  "InsecureSkipVerify=true",
+                                                                  "TrustAll",
+                                                                  "NoopHostnameVerifier",
+                                                                  "ServerCertificateCustomValidationCallback"
+                                                              ]
+                                },
+                      "risk":  "critical",
+                      "priority":  96,
+                      "actionable":  true,
+                      "message":  "TLS certificate or hostname validation appears to be disabled.",
+                      "remediation":  "Keep certificate and hostname validation enabled; use pinned or private CAs instead of bypassing verification.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-295",
+                                              "NIST-SP-800-52r2"
+                                          ],
+                      "references":  [
+                                         "CWE-295",
+                                         "NIST-SP-800-52r2"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_WEAK_SIGNATURE_HASH_CONTEXT",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "digital_signature"
+                                                     ],
+                                    "argument_contains_any":  [
+                                                                  "MD5",
+                                                                  "SHA1",
+                                                                  "SHA-1",
+                                                                  "MD5with",
+                                                                  "SHA1with"
+                                                              ]
+                                },
+                      "risk":  "high",
+                      "priority":  84,
+                      "actionable":  true,
+                      "message":  "Digital signature context appears to use MD5 or SHA-1.",
+                      "remediation":  "Use SHA-256 or stronger signature schemes, or modern EdDSA/ECDSA profiles where appropriate.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_NON_AEAD_ENCRYPTION_REVIEW",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "symmetric_encryption"
+                                                     ],
+                                    "mode_not_in":  [
+                                                        "GCM",
+                                                        "CCM",
+                                                        "EAX",
+                                                        "SIV"
+                                                    ]
+                                },
+                      "risk":  "medium",
+                      "priority":  58,
+                      "actionable":  true,
+                      "message":  "Symmetric encryption is not using an AEAD mode based on available context.",
+                      "remediation":  "Prefer AEAD modes such as GCM/CCM/ChaCha20-Poly1305, or pair encryption with strong authentication.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "JAVA_CBC_MISSING_AUTHENTICATION_CONTEXT",
+                      "preconditions":  {
+                                            "primitive_in":  [
+                                                                 "symmetric_encryption",
+                                                                 "cipher_mode"
+                                                             ]
+                                        },
+                      "match":  {
+                                    "mode_in":  [
+                                                    "CBC"
+                                                ],
+                                    "missing_companion_primitive":  [
+                                                                        "message_authentication",
+                                                                        "authenticated_encryption"
+                                                                    ]
+                                },
+                      "risk":  "medium",
+                      "priority":  79,
+                      "actionable":  true,
+                      "message":  "CBC mode is used without a nearby message authentication or AEAD companion context.",
+                      "remediation":  "Prefer AEAD modes such as AES-GCM or ChaCha20-Poly1305. If CBC is required, pair encryption with an independent MAC and verify before decrypting.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  }
+              ]
 }

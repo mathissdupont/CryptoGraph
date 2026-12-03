@@ -1,95 +1,511 @@
 {
-  "language": "typescript",
-  "rules": [
-    {
-      "id": "TS_AES_ECB",
-      "match": {"api_name_in": ["createCipher"], "mode_in": ["ECB"]},
-      "risk": "critical",
-      "priority": 95,
-      "actionable": true,
-      "message": "AES ECB mode detected in TypeScript; ECB leaks plaintext patterns.",
-      "remediation": "Use GCM or ChaCha20-Poly1305 instead."
-    },
-    {
-      "id": "TS_DEPRECATED_CIPHER_API",
-      "match": {"api_name_in": ["createCipher", "createDecipher"]},
-      "risk": "high",
-      "priority": 92,
-      "actionable": true,
-      "message": "Deprecated Node crypto API detected (createCipher/createDecipher).",
-      "remediation": "Use createCipheriv/createDecipheriv with explicit key+IV and modern AEAD modes."
-    },
-    {
-      "id": "TS_DEPRECATED_HASH",
-      "match": {"algorithm_in": ["MD5", "SHA-1", "SHA1"]},
-      "risk": "high",
-      "priority": 90,
-      "actionable": true,
-      "message": "Weak hash algorithm detected.",
-      "remediation": "Use SHA-256 or stronger."
-    },
-    {
-      "id": "TS_PBKDF2_LOW_ITERATIONS",
-      "match": {"api_name_in": ["pbkdf2", "pbkdf2Sync"], "numeric_argument_less_than": 100000},
-      "risk": "medium",
-      "priority": 80,
-      "actionable": true,
-      "message": "PBKDF2 iteration count appears low.",
-      "remediation": "Use at least 100k+ iterations or consider Argon2id/scrypt."
-    },
-    {
-      "id": "TS_WEAK_PRNG",
-      "match": {"api_name_in": ["Math.random"]},
-      "risk": "high",
-      "priority": 90,
-      "actionable": true,
-      "message": "Non-cryptographic RNG used for cryptographic purpose.",
-      "remediation": "Use crypto.randomBytes or webcrypto.getRandomValues."
-    },
-    {
-      "id": "TS_RSA_SMALL_KEY",
-      "match": {"algorithm_in": ["RSA"], "key_size_less_than": 2048},
-      "risk": "high",
-      "priority": 86,
-      "actionable": true,
-      "message": "RSA key size below 2048 bits detected.",
-      "remediation": "Use at least 2048 bits (3072+ recommended)."
-    },
-    {
-      "id": "TS_RSA_PADDING_REVIEW",
-      "match": {"api_name_in": ["publicEncrypt", "privateDecrypt"]},
-      "risk": "medium",
-      "priority": 72,
-      "actionable": true,
-      "message": "RSA encryption/decryption detected; verify OAEP padding is enforced.",
-      "remediation": "Use OAEP and disable legacy PKCS#1 v1.5 encryption mode."
-    },
-    {
-      "id": "TS_WEBCRYPTO_RECOMMENDED",
-      "match": {"api_name_in": ["subtle"]},
-      "risk": "info",
-      "priority": 40,
-      "actionable": false,
-      "message": "WebCrypto/SubtleCrypto usage detected.",
-      "remediation": "Prefer standardized WebCrypto APIs and vetted algorithm profiles."
-    },
-    {
-      "id": "TS_PQC_PUBLIC_KEY_MIGRATION",
-      "match": {"primitive_in": ["asymmetric_encryption", "asymmetric_key_generation", "digital_signature"]},
-      "risk": "medium",
-      "priority": 68,
-      "actionable": true,
-      "message": "Classical public-key crypto detected; plan post-quantum migration.",
-      "remediation": "Adopt hybrid migration plans (e.g., ML-KEM/ML-DSA alongside classical algorithms)."
-    },
-    {
-      "id": "TS_AEAD_GOOD_PRACTICE",
-      "match": {"mode_in": ["GCM", "CHACHA20-POLY1305"]},
-      "risk": "low",
-      "priority": 35,
-      "actionable": false,
-      "message": "AEAD mode detected.",
-      "remediation": "Continue enforcing nonce uniqueness and key rotation policy."
-    }
-  ]
+    "language":  "typescript",
+    "rules":  [
+                  {
+                      "id":  "TS_AES_ECB",
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "createCipher"
+                                                    ],
+                                    "mode_in":  [
+                                                    "ECB"
+                                                ]
+                                },
+                      "risk":  "critical",
+                      "priority":  95,
+                      "actionable":  true,
+                      "message":  "AES ECB mode detected in TypeScript; ECB leaks plaintext patterns.",
+                      "remediation":  "Use GCM or ChaCha20-Poly1305 instead.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "TS_DEPRECATED_CIPHER_API",
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "createCipher",
+                                                        "createDecipher"
+                                                    ]
+                                },
+                      "risk":  "high",
+                      "priority":  92,
+                      "actionable":  true,
+                      "message":  "Deprecated Node crypto API detected (createCipher/createDecipher).",
+                      "remediation":  "Use createCipheriv/createDecipheriv with explicit key+IV and modern AEAD modes.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "TS_DEPRECATED_HASH",
+                      "match":  {
+                                    "algorithm_in":  [
+                                                         "MD5",
+                                                         "SHA-1",
+                                                         "SHA1"
+                                                     ]
+                                },
+                      "risk":  "high",
+                      "priority":  90,
+                      "actionable":  true,
+                      "message":  "Weak hash algorithm detected.",
+                      "remediation":  "Use SHA-256 or stronger.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "TS_PBKDF2_LOW_ITERATIONS",
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "pbkdf2",
+                                                        "pbkdf2Sync"
+                                                    ],
+                                    "numeric_argument_less_than":  100000
+                                },
+                      "risk":  "medium",
+                      "priority":  80,
+                      "actionable":  true,
+                      "message":  "PBKDF2 iteration count appears low.",
+                      "remediation":  "Use at least 100k+ iterations or consider Argon2id/scrypt.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CRYPTOGRAPH"
+                                          ],
+                      "references":  [
+                                         "CRYPTOGRAPH"
+                                     ]
+                  },
+                  {
+                      "id":  "TS_WEAK_PRNG",
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Math.random"
+                                                    ]
+                                },
+                      "risk":  "high",
+                      "priority":  90,
+                      "actionable":  true,
+                      "message":  "Non-cryptographic RNG used for cryptographic purpose.",
+                      "remediation":  "Use crypto.randomBytes or webcrypto.getRandomValues.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-330"
+                                          ],
+                      "references":  [
+                                         "CWE-330"
+                                     ]
+                  },
+                  {
+                      "id":  "TS_RSA_SMALL_KEY",
+                      "match":  {
+                                    "algorithm_in":  [
+                                                         "RSA"
+                                                     ],
+                                    "key_size_less_than":  2048
+                                },
+                      "risk":  "high",
+                      "priority":  86,
+                      "actionable":  true,
+                      "message":  "RSA key size below 2048 bits detected.",
+                      "remediation":  "Use at least 2048 bits (3072+ recommended).",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-326",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-326",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "TS_RSA_PADDING_REVIEW",
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "publicEncrypt",
+                                                        "privateDecrypt"
+                                                    ]
+                                },
+                      "risk":  "medium",
+                      "priority":  72,
+                      "actionable":  true,
+                      "message":  "RSA encryption/decryption detected; verify OAEP padding is enforced.",
+                      "remediation":  "Use OAEP and disable legacy PKCS#1 v1.5 encryption mode.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CRYPTOGRAPH"
+                                          ],
+                      "references":  [
+                                         "CRYPTOGRAPH"
+                                     ]
+                  },
+                  {
+                      "id":  "TS_WEBCRYPTO_RECOMMENDED",
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "subtle"
+                                                    ]
+                                },
+                      "risk":  "info",
+                      "priority":  40,
+                      "actionable":  false,
+                      "message":  "WebCrypto/SubtleCrypto usage detected.",
+                      "remediation":  "Prefer standardized WebCrypto APIs and vetted algorithm profiles.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CRYPTOGRAPH"
+                                          ],
+                      "references":  [
+                                         "CRYPTOGRAPH"
+                                     ]
+                  },
+                  {
+                      "id":  "TS_PQC_PUBLIC_KEY_MIGRATION",
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "asymmetric_encryption",
+                                                         "asymmetric_key_generation",
+                                                         "digital_signature"
+                                                     ]
+                                },
+                      "risk":  "medium",
+                      "priority":  68,
+                      "actionable":  true,
+                      "message":  "Classical public-key crypto detected; plan post-quantum migration.",
+                      "remediation":  "Adopt hybrid migration plans (e.g., ML-KEM/ML-DSA alongside classical algorithms).",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "PQC-MIGRATION"
+                                          ],
+                      "references":  [
+                                         "PQC-MIGRATION"
+                                     ]
+                  },
+                  {
+                      "id":  "TS_AEAD_GOOD_PRACTICE",
+                      "match":  {
+                                    "mode_in":  [
+                                                    "GCM",
+                                                    "CHACHA20-POLY1305"
+                                                ]
+                                },
+                      "risk":  "low",
+                      "priority":  35,
+                      "actionable":  false,
+                      "message":  "AEAD mode detected.",
+                      "remediation":  "Continue enforcing nonce uniqueness and key rotation policy.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CRYPTOGRAPH"
+                                          ],
+                      "references":  [
+                                         "CRYPTOGRAPH"
+                                     ]
+                  },
+                  {
+                      "id":  "TYPESCRIPT_HARDCODED_CRYPTO_MATERIAL",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "symmetric_encryption",
+                                                         "authenticated_encryption",
+                                                         "asymmetric_encryption",
+                                                         "key_derivation",
+                                                         "message_authentication"
+                                                     ],
+                                    "has_literal_role_in":  [
+                                                                "key",
+                                                                "iv",
+                                                                "nonce",
+                                                                "salt"
+                                                            ]
+                                },
+                      "risk":  "high",
+                      "priority":  88,
+                      "actionable":  true,
+                      "message":  "Literal key, IV, nonce, or salt material detected in a cryptographic operation.",
+                      "remediation":  "Load secrets from a managed secret store, generate IVs/nonces per operation, and use unique random salts for KDF/password hashing.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-321"
+                                          ],
+                      "references":  [
+                                         "CWE-321"
+                                     ]
+                  },
+                  {
+                      "id":  "TYPESCRIPT_CBC_STATIC_IV",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "mode_in":  [
+                                                    "CBC"
+                                                ],
+                                    "has_literal_role_in":  [
+                                                                "iv",
+                                                                "nonce"
+                                                            ]
+                                },
+                      "risk":  "high",
+                      "priority":  87,
+                      "actionable":  true,
+                      "message":  "CBC mode appears to use a literal IV/nonce value.",
+                      "remediation":  "Generate a fresh unpredictable IV for every encryption and authenticate the ciphertext, or migrate to AEAD such as GCM.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-329",
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-329",
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "TYPESCRIPT_AEAD_STATIC_NONCE",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "mode_in":  [
+                                                    "GCM",
+                                                    "CTR",
+                                                    "CCM",
+                                                    "EAX",
+                                                    "SIV"
+                                                ],
+                                    "has_literal_role_in":  [
+                                                                "iv",
+                                                                "nonce"
+                                                            ]
+                                },
+                      "risk":  "high",
+                      "priority":  86,
+                      "actionable":  true,
+                      "message":  "AEAD or stream-like mode appears to use a literal nonce/IV.",
+                      "remediation":  "Ensure each encryption uses a unique nonce/IV under the same key; never reuse GCM/CTR nonces.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-329"
+                                          ],
+                      "references":  [
+                                         "CWE-329"
+                                     ]
+                  },
+                  {
+                      "id":  "TYPESCRIPT_RSA_PKCS1V15_PADDING_CONTEXT",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "padding_in":  [
+                                                       "PKCS1v15"
+                                                   ]
+                                },
+                      "risk":  "high",
+                      "priority":  82,
+                      "actionable":  true,
+                      "message":  "RSA PKCS#1 v1.5 padding detected from call context.",
+                      "remediation":  "Prefer OAEP for RSA encryption and modern signature schemes such as PSS where applicable.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "TYPESCRIPT_TLS_CERT_VALIDATION_DISABLED",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "argument_contains_any":  [
+                                                                  "SSL_VERIFY_NONE",
+                                                                  "CERT_NONE",
+                                                                  "verify_mode = OpenSSL::SSL::VERIFY_NONE",
+                                                                  "rejectUnauthorized: false",
+                                                                  "rejectUnauthorized=false",
+                                                                  "InsecureSkipVerify: true",
+                                                                  "InsecureSkipVerify=true",
+                                                                  "TrustAll",
+                                                                  "NoopHostnameVerifier",
+                                                                  "ServerCertificateCustomValidationCallback"
+                                                              ]
+                                },
+                      "risk":  "critical",
+                      "priority":  96,
+                      "actionable":  true,
+                      "message":  "TLS certificate or hostname validation appears to be disabled.",
+                      "remediation":  "Keep certificate and hostname validation enabled; use pinned or private CAs instead of bypassing verification.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-295",
+                                              "NIST-SP-800-52r2"
+                                          ],
+                      "references":  [
+                                         "CWE-295",
+                                         "NIST-SP-800-52r2"
+                                     ]
+                  },
+                  {
+                      "id":  "TYPESCRIPT_WEAK_SIGNATURE_HASH_CONTEXT",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "digital_signature"
+                                                     ],
+                                    "argument_contains_any":  [
+                                                                  "MD5",
+                                                                  "SHA1",
+                                                                  "SHA-1",
+                                                                  "MD5with",
+                                                                  "SHA1with"
+                                                              ]
+                                },
+                      "risk":  "high",
+                      "priority":  84,
+                      "actionable":  true,
+                      "message":  "Digital signature context appears to use MD5 or SHA-1.",
+                      "remediation":  "Use SHA-256 or stronger signature schemes, or modern EdDSA/ECDSA profiles where appropriate.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "TYPESCRIPT_NON_AEAD_ENCRYPTION_REVIEW",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "symmetric_encryption"
+                                                     ],
+                                    "mode_not_in":  [
+                                                        "GCM",
+                                                        "CCM",
+                                                        "EAX",
+                                                        "SIV"
+                                                    ]
+                                },
+                      "risk":  "medium",
+                      "priority":  58,
+                      "actionable":  true,
+                      "message":  "Symmetric encryption is not using an AEAD mode based on available context.",
+                      "remediation":  "Prefer AEAD modes such as GCM/CCM/ChaCha20-Poly1305, or pair encryption with strong authentication.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "TS_CBC_MISSING_AUTHENTICATION_CONTEXT",
+                      "preconditions":  {
+                                            "primitive_in":  [
+                                                                 "symmetric_encryption",
+                                                                 "cipher_mode"
+                                                             ]
+                                        },
+                      "match":  {
+                                    "mode_in":  [
+                                                    "CBC"
+                                                ],
+                                    "missing_companion_primitive":  [
+                                                                        "message_authentication",
+                                                                        "authenticated_encryption"
+                                                                    ]
+                                },
+                      "risk":  "medium",
+                      "priority":  79,
+                      "actionable":  true,
+                      "message":  "CBC mode is used without a nearby message authentication or AEAD companion context.",
+                      "remediation":  "Prefer AEAD modes such as AES-GCM or ChaCha20-Poly1305. If CBC is required, pair encryption with an independent MAC and verify before decrypting.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  }
+              ]
 }

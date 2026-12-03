@@ -1,5 +1,4 @@
 {
-  "$schema": "https://opencode.ai/config.json",
   "permission": {
     "read": "allow",
     "edit": "ask",
@@ -23,6 +22,20 @@
       },
       "temperature": 0.2
     },
+    "cbom": {
+      "mode": "subagent",
+      "description": "CryptoGraph CBOM operator for quickfix datasets, labeling, and report generation",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "bash": "allow",
+        "webfetch": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "apply_patch": "ask"
+      },
+      "temperature": 0.1
+    },
     "plan": {
       "mode": "primary",
       "description": "Analysis and planning agent (read-only by default)",
@@ -35,5 +48,27 @@
       },
       "temperature": 0.0
     }
+  },
+  "project": {
+    "name": "CryptoGraph",
+    "description": "Repository-specific Opencode guidance and presentation commands for CryptoGraph scans and quick demos.",
+    "presentation": {
+      "commands": [
+        "python scripts/quickfix_presentation.py --input results/quickfix-scan-fast-final/dataset.jsonl --out-dir results/quickfix-scan-fast-final",
+        "docker-compose build && docker-compose up scanner",
+        "bash scripts/build_fraunhofer_exporter.sh ./cpg-build  # run in WSL or Linux; builds Fraunhofer exporter jar"
+      ],
+      "notes": "Use PowerShell on Windows or WSL for bash scripts. The quickfix presentation script converts dataset.jsonl into merged-cboms.json, labeled.jsonl and report.html for quick demos when Fraunhofer CPG isn't available."
+    },
+    "scan_commands": {
+      "quick_ast_lite": "cryptograph scan-repo --repo . --out-dir ./results/local --backend ast-lite",
+      "fraunhofer_strict": "cryptograph scan-repo --repo . --out-dir ./results/local --backend fraunhofer-strict"
+    },
+    "important_files": [
+      "scripts/quickfix_presentation.py",
+      "results/quickfix-scan-fast-final/dataset.jsonl",
+      "results/quickfix-scan-fast-final/merged-cboms.json",
+      "README.md"
+    ]
   }
 }

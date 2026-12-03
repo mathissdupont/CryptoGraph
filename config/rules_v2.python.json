@@ -1,135 +1,634 @@
 {
-  "language": "python",
-  "rules": [
-    {
-      "id": "PY_MD5_SHA1",
-      "preconditions": {},
-      "match": {"api_name_in": ["hashlib.md5", "hashlib.sha1"], "algorithm_in": ["MD5", "SHA-1"]},
-      "risk": "high",
-      "priority": 90,
-      "actionable": true,
-      "message": "Weak hash algorithm used in Python code.",
-      "remediation": "Use hashlib.sha256 or cryptography.hazmat.primitives.hashes.SHA256; for passwords use Argon2."
-    },
-    {
-      "id": "PY_WEAK_PRNG",
-      "preconditions": {},
-      "match": {"api_name_in": ["random.random", "random.randint"], "notes": "non-crypto PRNG"},
-      "risk": "high",
-      "priority": 90,
-      "actionable": true,
-      "message": "Non-cryptographic RNG used for secrets.",
-      "remediation": "Use os.urandom or secrets.token_bytes / secrets.token_urlsafe for generating secrets."
-    },
-    {
-      "id": "PY_INSECURE_CIPHER_MODE",
-      "preconditions": {},
-      "match": {"api_name_in": ["cryptography.hazmat.primitives.ciphers.modes.ECB"]},
-      "risk": "critical",
-      "priority": 95,
-      "actionable": true,
-      "message": "ECB mode detected in Python cryptography usage.",
-      "remediation": "Use modes.GCM or modes.CBC combined with authentication (AEAD preferred)."
-    },
-    {
-      "id": "PY_CBC_REQUIRES_AUTH",
-      "preconditions": {},
-      "match": {"api_name_in": ["cryptography.hazmat.primitives.ciphers.modes.CBC"], "mode_in": ["CBC"]},
-      "risk": "medium",
-      "priority": 76,
-      "actionable": true,
-      "message": "CBC mode detected; ensure authentication is enforced.",
-      "remediation": "Prefer GCM/ChaCha20-Poly1305 or add encrypt-then-MAC."
-    },
-    {
-      "id": "PY_RECOMMEND_SECRETS",
-      "preconditions": {},
-      "match": {"api_name_in": ["secrets", "os.urandom"]},
-      "risk": "info",
-      "priority": 40,
-      "actionable": false,
-      "message": "Secure RNG usage detected.",
-      "remediation": "Continue using 'secrets' or os.urandom for secret generation."
-    },
-    {
-      "id": "PY_FERNET_GOOD",
-      "preconditions": {},
-      "match": {"api_name_in": ["Fernet"]},
-      "risk": "low",
-      "priority": 25,
-      "actionable": false,
-      "message": "Fernet symmetric authenticated encryption detected (good practice).",
-      "remediation": "Fernet is a solid choice for symmetric authenticated encryption with good defaults."
-    },
-    {
-      "id": "PY_BCRYPT_PASSWORD",
-      "preconditions": {},
-      "match": {"api_name_in": ["bcrypt"]},
-      "risk": "low",
-      "priority": 25,
-      "actionable": false,
-      "message": "bcrypt password hashing detected.",
-      "remediation": "bcrypt is a solid password hashing algorithm; verify cost factor is adequate (≥12)."
-    },
-    {
-      "id": "PY_ARGON2_BEST",
-      "preconditions": {},
-      "match": {"api_name_in": ["Argon2"]},
-      "risk": "low",
-      "priority": 20,
-      "actionable": false,
-      "message": "Argon2 password hashing detected (modern best practice).",
-      "remediation": "Argon2 is recommended; verify memory and time parameters are appropriate."
-    },
-    {
-      "id": "PY_RSA_KEY_SIZE",
-      "preconditions": {},
-      "match": {"api_name_in": ["rsa.generate_private_key"], "key_size_less_than": 2048},
-      "risk": "high",
-      "priority": 85,
-      "actionable": true,
-      "message": "RSA key size below 2048 bits detected.",
-      "remediation": "Use at least 2048-bit RSA keys (4096+ recommended)."
-    },
-    {
-      "id": "PY_PBKDF2_ITERATIONS",
-      "preconditions": {},
-      "match": {"api_name_in": ["PBKDF2HMAC"], "iterations_less_than": 100000},
-      "risk": "medium",
-      "priority": 70,
-      "actionable": true,
-      "message": "PBKDF2 with low iteration count detected.",
-      "remediation": "Use at least 100,000 iterations (or prefer Argon2/bcrypt for passwords)."
-    },
-    {
-      "id": "PY_RSA_PKCS1V15_REVIEW",
-      "preconditions": {},
-      "match": {"argument_contains_any": ["PKCS1v15", "PKCS1"]},
-      "risk": "medium",
-      "priority": 72,
-      "actionable": true,
-      "message": "Potential RSA PKCS#1 v1.5 usage detected.",
-      "remediation": "Prefer OAEP for encryption and modern signature profiles."
-    },
-    {
-      "id": "PY_WEAK_TLS_PROTOCOL",
-      "preconditions": {},
-      "match": {"protocol_in": ["SSLv3", "TLSv1", "TLSv1.0", "TLSv1.1"]},
-      "risk": "high",
-      "priority": 86,
-      "actionable": true,
-      "message": "Weak TLS/SSL protocol version detected.",
-      "remediation": "Use TLS 1.2+ and prefer TLS 1.3."
-    },
-    {
-      "id": "PY_PQC_PUBLIC_KEY_MIGRATION",
-      "preconditions": {},
-      "match": {"primitive_in": ["asymmetric_encryption", "asymmetric_key_generation", "digital_signature"]},
-      "risk": "medium",
-      "priority": 68,
-      "actionable": true,
-      "message": "Classical public-key cryptography detected; prepare post-quantum migration plan.",
-      "remediation": "Adopt hybrid migration roadmap (ML-KEM/ML-DSA with classical schemes) where feasible."
-    }
-  ]
+    "language":  "python",
+    "rules":  [
+                  {
+                      "id":  "PY_MD5_SHA1",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "hashlib.md5",
+                                                        "hashlib.sha1"
+                                                    ],
+                                    "algorithm_in":  [
+                                                         "MD5",
+                                                         "SHA-1"
+                                                     ]
+                                },
+                      "risk":  "high",
+                      "priority":  90,
+                      "actionable":  true,
+                      "message":  "Weak hash algorithm used in Python code.",
+                      "remediation":  "Use hashlib.sha256 or cryptography.hazmat.primitives.hashes.SHA256; for passwords use Argon2.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "PY_WEAK_PRNG",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "random.random",
+                                                        "random.randint"
+                                                    ],
+                                    "notes":  "non-crypto PRNG"
+                                },
+                      "risk":  "high",
+                      "priority":  90,
+                      "actionable":  true,
+                      "message":  "Non-cryptographic RNG used for secrets.",
+                      "remediation":  "Use os.urandom or secrets.token_bytes / secrets.token_urlsafe for generating secrets.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-321",
+                                              "CWE-330"
+                                          ],
+                      "references":  [
+                                         "CWE-321",
+                                         "CWE-330"
+                                     ]
+                  },
+                  {
+                      "id":  "PY_INSECURE_CIPHER_MODE",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "cryptography.hazmat.primitives.ciphers.modes.ECB"
+                                                    ]
+                                },
+                      "risk":  "critical",
+                      "priority":  95,
+                      "actionable":  true,
+                      "message":  "ECB mode detected in Python cryptography usage.",
+                      "remediation":  "Use modes.GCM or modes.CBC combined with authentication (AEAD preferred).",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "PY_CBC_REQUIRES_AUTH",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "cryptography.hazmat.primitives.ciphers.modes.CBC"
+                                                    ],
+                                    "mode_in":  [
+                                                    "CBC"
+                                                ]
+                                },
+                      "risk":  "medium",
+                      "priority":  76,
+                      "actionable":  true,
+                      "message":  "CBC mode detected; ensure authentication is enforced.",
+                      "remediation":  "Prefer GCM/ChaCha20-Poly1305 or add encrypt-then-MAC.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "PY_RECOMMEND_SECRETS",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "secrets",
+                                                        "os.urandom"
+                                                    ]
+                                },
+                      "risk":  "info",
+                      "priority":  40,
+                      "actionable":  false,
+                      "message":  "Secure RNG usage detected.",
+                      "remediation":  "Continue using \u0027secrets\u0027 or os.urandom for secret generation.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-321",
+                                              "CWE-330"
+                                          ],
+                      "references":  [
+                                         "CWE-321",
+                                         "CWE-330"
+                                     ]
+                  },
+                  {
+                      "id":  "PY_FERNET_GOOD",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Fernet"
+                                                    ]
+                                },
+                      "risk":  "low",
+                      "priority":  25,
+                      "actionable":  false,
+                      "message":  "Fernet symmetric authenticated encryption detected (good practice).",
+                      "remediation":  "Fernet is a solid choice for symmetric authenticated encryption with good defaults.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CRYPTOGRAPH"
+                                          ],
+                      "references":  [
+                                         "CRYPTOGRAPH"
+                                     ]
+                  },
+                  {
+                      "id":  "PY_BCRYPT_PASSWORD",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "bcrypt"
+                                                    ]
+                                },
+                      "risk":  "low",
+                      "priority":  25,
+                      "actionable":  false,
+                      "message":  "bcrypt password hashing detected.",
+                      "remediation":  "bcrypt is a solid password hashing algorithm; verify cost factor is adequate (ÃƒÂ¢Ã¢â‚¬Â°Ã‚Â¥12).",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "PY_ARGON2_BEST",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Argon2"
+                                                    ]
+                                },
+                      "risk":  "low",
+                      "priority":  20,
+                      "actionable":  false,
+                      "message":  "Argon2 password hashing detected (modern best practice).",
+                      "remediation":  "Argon2 is recommended; verify memory and time parameters are appropriate.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "PY_RSA_KEY_SIZE",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "rsa.generate_private_key"
+                                                    ],
+                                    "key_size_less_than":  2048
+                                },
+                      "risk":  "high",
+                      "priority":  85,
+                      "actionable":  true,
+                      "message":  "RSA key size below 2048 bits detected.",
+                      "remediation":  "Use at least 2048-bit RSA keys (4096+ recommended).",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-326",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-326",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "PY_PBKDF2_ITERATIONS",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "PBKDF2HMAC"
+                                                    ],
+                                    "iterations_less_than":  100000
+                                },
+                      "risk":  "medium",
+                      "priority":  70,
+                      "actionable":  true,
+                      "message":  "PBKDF2 with low iteration count detected.",
+                      "remediation":  "Use at least 100,000 iterations (or prefer Argon2/bcrypt for passwords).",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CRYPTOGRAPH"
+                                          ],
+                      "references":  [
+                                         "CRYPTOGRAPH"
+                                     ]
+                  },
+                  {
+                      "id":  "PY_RSA_PKCS1V15_REVIEW",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "argument_contains_any":  [
+                                                                  "PKCS1v15",
+                                                                  "PKCS1"
+                                                              ]
+                                },
+                      "risk":  "medium",
+                      "priority":  72,
+                      "actionable":  true,
+                      "message":  "Potential RSA PKCS#1 v1.5 usage detected.",
+                      "remediation":  "Prefer OAEP for encryption and modern signature profiles.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "PY_WEAK_TLS_PROTOCOL",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "protocol_in":  [
+                                                        "SSLv3",
+                                                        "TLSv1",
+                                                        "TLSv1.0",
+                                                        "TLSv1.1"
+                                                    ]
+                                },
+                      "risk":  "high",
+                      "priority":  86,
+                      "actionable":  true,
+                      "message":  "Weak TLS/SSL protocol version detected.",
+                      "remediation":  "Use TLS 1.2+ and prefer TLS 1.3.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-295",
+                                              "NIST-SP-800-52r2"
+                                          ],
+                      "references":  [
+                                         "CWE-295",
+                                         "NIST-SP-800-52r2"
+                                     ]
+                  },
+                  {
+                      "id":  "PY_PQC_PUBLIC_KEY_MIGRATION",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "asymmetric_encryption",
+                                                         "asymmetric_key_generation",
+                                                         "digital_signature"
+                                                     ]
+                                },
+                      "risk":  "medium",
+                      "priority":  68,
+                      "actionable":  true,
+                      "message":  "Classical public-key cryptography detected; prepare post-quantum migration plan.",
+                      "remediation":  "Adopt hybrid migration roadmap (ML-KEM/ML-DSA with classical schemes) where feasible.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "PQC-MIGRATION"
+                                          ],
+                      "references":  [
+                                         "PQC-MIGRATION"
+                                     ]
+                  },
+                  {
+                      "id":  "PYTHON_HARDCODED_CRYPTO_MATERIAL",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "symmetric_encryption",
+                                                         "authenticated_encryption",
+                                                         "asymmetric_encryption",
+                                                         "key_derivation",
+                                                         "message_authentication"
+                                                     ],
+                                    "has_literal_role_in":  [
+                                                                "key",
+                                                                "iv",
+                                                                "nonce",
+                                                                "salt"
+                                                            ]
+                                },
+                      "risk":  "high",
+                      "priority":  88,
+                      "actionable":  true,
+                      "message":  "Literal key, IV, nonce, or salt material detected in a cryptographic operation.",
+                      "remediation":  "Load secrets from a managed secret store, generate IVs/nonces per operation, and use unique random salts for KDF/password hashing.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-321"
+                                          ],
+                      "references":  [
+                                         "CWE-321"
+                                     ]
+                  },
+                  {
+                      "id":  "PYTHON_CBC_STATIC_IV",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "mode_in":  [
+                                                    "CBC"
+                                                ],
+                                    "has_literal_role_in":  [
+                                                                "iv",
+                                                                "nonce"
+                                                            ]
+                                },
+                      "risk":  "high",
+                      "priority":  87,
+                      "actionable":  true,
+                      "message":  "CBC mode appears to use a literal IV/nonce value.",
+                      "remediation":  "Generate a fresh unpredictable IV for every encryption and authenticate the ciphertext, or migrate to AEAD such as GCM.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-329",
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-329",
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "PYTHON_AEAD_STATIC_NONCE",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "mode_in":  [
+                                                    "GCM",
+                                                    "CTR",
+                                                    "CCM",
+                                                    "EAX",
+                                                    "SIV"
+                                                ],
+                                    "has_literal_role_in":  [
+                                                                "iv",
+                                                                "nonce"
+                                                            ]
+                                },
+                      "risk":  "high",
+                      "priority":  86,
+                      "actionable":  true,
+                      "message":  "AEAD or stream-like mode appears to use a literal nonce/IV.",
+                      "remediation":  "Ensure each encryption uses a unique nonce/IV under the same key; never reuse GCM/CTR nonces.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-329"
+                                          ],
+                      "references":  [
+                                         "CWE-329"
+                                     ]
+                  },
+                  {
+                      "id":  "PYTHON_RSA_PKCS1V15_PADDING_CONTEXT",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "padding_in":  [
+                                                       "PKCS1v15"
+                                                   ]
+                                },
+                      "risk":  "high",
+                      "priority":  82,
+                      "actionable":  true,
+                      "message":  "RSA PKCS#1 v1.5 padding detected from call context.",
+                      "remediation":  "Prefer OAEP for RSA encryption and modern signature schemes such as PSS where applicable.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "PYTHON_TLS_CERT_VALIDATION_DISABLED",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "argument_contains_any":  [
+                                                                  "SSL_VERIFY_NONE",
+                                                                  "CERT_NONE",
+                                                                  "verify_mode = OpenSSL::SSL::VERIFY_NONE",
+                                                                  "rejectUnauthorized: false",
+                                                                  "rejectUnauthorized=false",
+                                                                  "InsecureSkipVerify: true",
+                                                                  "InsecureSkipVerify=true",
+                                                                  "TrustAll",
+                                                                  "NoopHostnameVerifier",
+                                                                  "ServerCertificateCustomValidationCallback"
+                                                              ]
+                                },
+                      "risk":  "critical",
+                      "priority":  96,
+                      "actionable":  true,
+                      "message":  "TLS certificate or hostname validation appears to be disabled.",
+                      "remediation":  "Keep certificate and hostname validation enabled; use pinned or private CAs instead of bypassing verification.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-295",
+                                              "NIST-SP-800-52r2"
+                                          ],
+                      "references":  [
+                                         "CWE-295",
+                                         "NIST-SP-800-52r2"
+                                     ]
+                  },
+                  {
+                      "id":  "PYTHON_WEAK_SIGNATURE_HASH_CONTEXT",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "digital_signature"
+                                                     ],
+                                    "argument_contains_any":  [
+                                                                  "MD5",
+                                                                  "SHA1",
+                                                                  "SHA-1",
+                                                                  "MD5with",
+                                                                  "SHA1with"
+                                                              ]
+                                },
+                      "risk":  "high",
+                      "priority":  84,
+                      "actionable":  true,
+                      "message":  "Digital signature context appears to use MD5 or SHA-1.",
+                      "remediation":  "Use SHA-256 or stronger signature schemes, or modern EdDSA/ECDSA profiles where appropriate.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "PYTHON_NON_AEAD_ENCRYPTION_REVIEW",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "symmetric_encryption"
+                                                     ],
+                                    "mode_not_in":  [
+                                                        "GCM",
+                                                        "CCM",
+                                                        "EAX",
+                                                        "SIV"
+                                                    ]
+                                },
+                      "risk":  "medium",
+                      "priority":  58,
+                      "actionable":  true,
+                      "message":  "Symmetric encryption is not using an AEAD mode based on available context.",
+                      "remediation":  "Prefer AEAD modes such as GCM/CCM/ChaCha20-Poly1305, or pair encryption with strong authentication.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "PYTHON_CBC_MISSING_AUTHENTICATION_CONTEXT",
+                      "preconditions":  {
+                                            "primitive_in":  [
+                                                                 "symmetric_encryption",
+                                                                 "cipher_mode"
+                                                             ]
+                                        },
+                      "match":  {
+                                    "mode_in":  [
+                                                    "CBC"
+                                                ],
+                                    "missing_companion_primitive":  [
+                                                                        "message_authentication",
+                                                                        "authenticated_encryption"
+                                                                    ]
+                                },
+                      "risk":  "medium",
+                      "priority":  79,
+                      "actionable":  true,
+                      "message":  "CBC mode is used without a nearby message authentication or AEAD companion context.",
+                      "remediation":  "Prefer AEAD modes such as AES-GCM or ChaCha20-Poly1305. If CBC is required, pair encryption with an independent MAC and verify before decrypting.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  }
+              ]
 }

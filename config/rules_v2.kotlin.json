@@ -1,95 +1,528 @@
 {
-  "language": "kotlin",
-  "rules": [
-    {
-      "id": "KOTLIN_AES_ECB",
-      "match": {"api_name_in": ["Cipher.getInstance"], "mode_in": ["ECB"]},
-      "risk": "critical",
-      "priority": 95,
-      "actionable": true,
-      "message": "AES ECB mode detected in Kotlin/JVM code.",
-      "remediation": "Use AES/GCM/NoPadding and unique nonce management."
-    },
-    {
-      "id": "KOTLIN_CBC_REQUIRES_AUTH",
-      "match": {"api_name_in": ["Cipher.getInstance"], "mode_in": ["CBC"]},
-      "risk": "medium",
-      "priority": 75,
-      "actionable": true,
-      "message": "CBC mode detected; encryption must be authenticated.",
-      "remediation": "Use GCM or add encrypt-then-MAC with strong key separation."
-    },
-    {
-      "id": "KOTLIN_DEPRECATED_HASH",
-      "match": {"algorithm_in": ["MD5", "SHA-1"]},
-      "risk": "high",
-      "priority": 90,
-      "actionable": true,
-      "message": "Deprecated hash algorithm detected.",
-      "remediation": "Use SHA-256+ or SHA-3 family."
-    },
-    {
-      "id": "KOTLIN_RSA_SMALL_KEY",
-      "match": {"algorithm_in": ["RSA"], "key_size_less_than": 2048},
-      "risk": "high",
-      "priority": 86,
-      "actionable": true,
-      "message": "RSA key size below 2048 bits detected.",
-      "remediation": "Use at least 2048-bit keys (prefer 3072+)."
-    },
-    {
-      "id": "KOTLIN_WEAK_TLS_PROTOCOL",
-      "match": {"api_name_in": ["SSLContext"], "protocol_in": ["SSLv3", "TLSv1.0", "TLSv1.1"]},
-      "risk": "high",
-      "priority": 88,
-      "actionable": true,
-      "message": "Deprecated SSL/TLS protocol version detected.",
-      "remediation": "Use TLSv1.2+ and prefer TLSv1.3 where possible."
-    },
-    {
-      "id": "KOTLIN_SIGNATURE_WEAK_HASH",
-      "match": {"api_name_in": ["Signature"], "argument_contains_any": ["SHA1with", "MD5with"]},
-      "risk": "high",
-      "priority": 85,
-      "actionable": true,
-      "message": "Weak hash function in signature algorithm detected.",
-      "remediation": "Use SHA256withRSA, SHA256withECDSA, or stronger."
-    },
-    {
-      "id": "KOTLIN_WEAK_PRNG",
-      "match": {"api_name_in": ["Random", "ThreadLocalRandom"]},
-      "risk": "high",
-      "priority": 90,
-      "actionable": true,
-      "message": "Non-cryptographic RNG used in crypto context.",
-      "remediation": "Use java.security.SecureRandom."
-    },
-    {
-      "id": "KOTLIN_PBKDF2_LOW_ITERATIONS",
-      "match": {"api_name_in": ["PBEKeySpec", "SecretKeyFactory"], "numeric_argument_less_than": 100000},
-      "risk": "medium",
-      "priority": 78,
-      "actionable": true,
-      "message": "PBKDF2 iteration count appears low.",
-      "remediation": "Use >=100k iterations (or higher per policy) and review memory-hard KDF options."
-    },
-    {
-      "id": "KOTLIN_PQC_PUBLIC_KEY_MIGRATION",
-      "match": {"primitive_in": ["asymmetric_encryption", "asymmetric_key_generation", "digital_signature"]},
-      "risk": "medium",
-      "priority": 68,
-      "actionable": true,
-      "message": "Classical public-key crypto detected; plan post-quantum migration.",
-      "remediation": "Adopt hybrid migration strategies (ML-KEM/ML-DSA with classical schemes)."
-    },
-    {
-      "id": "KOTLIN_AEAD_GOOD_PRACTICE",
-      "match": {"mode_in": ["GCM"]},
-      "risk": "low",
-      "priority": 35,
-      "actionable": false,
-      "message": "AEAD cipher mode detected.",
-      "remediation": "Keep nonce uniqueness and key lifecycle controls in place."
-    }
-  ]
+    "language":  "kotlin",
+    "rules":  [
+                  {
+                      "id":  "KOTLIN_AES_ECB",
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Cipher.getInstance"
+                                                    ],
+                                    "mode_in":  [
+                                                    "ECB"
+                                                ]
+                                },
+                      "risk":  "critical",
+                      "priority":  95,
+                      "actionable":  true,
+                      "message":  "AES ECB mode detected in Kotlin/JVM code.",
+                      "remediation":  "Use AES/GCM/NoPadding and unique nonce management.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_CBC_REQUIRES_AUTH",
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Cipher.getInstance"
+                                                    ],
+                                    "mode_in":  [
+                                                    "CBC"
+                                                ]
+                                },
+                      "risk":  "medium",
+                      "priority":  75,
+                      "actionable":  true,
+                      "message":  "CBC mode detected; encryption must be authenticated.",
+                      "remediation":  "Use GCM or add encrypt-then-MAC with strong key separation.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_DEPRECATED_HASH",
+                      "match":  {
+                                    "algorithm_in":  [
+                                                         "MD5",
+                                                         "SHA-1"
+                                                     ]
+                                },
+                      "risk":  "high",
+                      "priority":  90,
+                      "actionable":  true,
+                      "message":  "Deprecated hash algorithm detected.",
+                      "remediation":  "Use SHA-256+ or SHA-3 family.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_RSA_SMALL_KEY",
+                      "match":  {
+                                    "algorithm_in":  [
+                                                         "RSA"
+                                                     ],
+                                    "key_size_less_than":  2048
+                                },
+                      "risk":  "high",
+                      "priority":  86,
+                      "actionable":  true,
+                      "message":  "RSA key size below 2048 bits detected.",
+                      "remediation":  "Use at least 2048-bit keys (prefer 3072+).",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-326",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-326",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_WEAK_TLS_PROTOCOL",
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "SSLContext"
+                                                    ],
+                                    "protocol_in":  [
+                                                        "SSLv3",
+                                                        "TLSv1.0",
+                                                        "TLSv1.1"
+                                                    ]
+                                },
+                      "risk":  "high",
+                      "priority":  88,
+                      "actionable":  true,
+                      "message":  "Deprecated SSL/TLS protocol version detected.",
+                      "remediation":  "Use TLSv1.2+ and prefer TLSv1.3 where possible.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-295",
+                                              "NIST-SP-800-52r2",
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-295",
+                                         "NIST-SP-800-52r2",
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_SIGNATURE_WEAK_HASH",
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Signature"
+                                                    ],
+                                    "argument_contains_any":  [
+                                                                  "SHA1with",
+                                                                  "MD5with"
+                                                              ]
+                                },
+                      "risk":  "high",
+                      "priority":  85,
+                      "actionable":  true,
+                      "message":  "Weak hash function in signature algorithm detected.",
+                      "remediation":  "Use SHA256withRSA, SHA256withECDSA, or stronger.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_WEAK_PRNG",
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "Random",
+                                                        "ThreadLocalRandom"
+                                                    ]
+                                },
+                      "risk":  "high",
+                      "priority":  90,
+                      "actionable":  true,
+                      "message":  "Non-cryptographic RNG used in crypto context.",
+                      "remediation":  "Use java.security.SecureRandom.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-330"
+                                          ],
+                      "references":  [
+                                         "CWE-330"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_PBKDF2_LOW_ITERATIONS",
+                      "match":  {
+                                    "api_name_in":  [
+                                                        "PBEKeySpec",
+                                                        "SecretKeyFactory"
+                                                    ],
+                                    "numeric_argument_less_than":  100000
+                                },
+                      "risk":  "medium",
+                      "priority":  78,
+                      "actionable":  true,
+                      "message":  "PBKDF2 iteration count appears low.",
+                      "remediation":  "Use \u003e=100k iterations (or higher per policy) and review memory-hard KDF options.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-321"
+                                          ],
+                      "references":  [
+                                         "CWE-321"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_PQC_PUBLIC_KEY_MIGRATION",
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "asymmetric_encryption",
+                                                         "asymmetric_key_generation",
+                                                         "digital_signature"
+                                                     ]
+                                },
+                      "risk":  "medium",
+                      "priority":  68,
+                      "actionable":  true,
+                      "message":  "Classical public-key crypto detected; plan post-quantum migration.",
+                      "remediation":  "Adopt hybrid migration strategies (ML-KEM/ML-DSA with classical schemes).",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "PQC-MIGRATION"
+                                          ],
+                      "references":  [
+                                         "PQC-MIGRATION"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_AEAD_GOOD_PRACTICE",
+                      "match":  {
+                                    "mode_in":  [
+                                                    "GCM"
+                                                ]
+                                },
+                      "risk":  "low",
+                      "priority":  35,
+                      "actionable":  false,
+                      "message":  "AEAD cipher mode detected.",
+                      "remediation":  "Keep nonce uniqueness and key lifecycle controls in place.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CRYPTOGRAPH"
+                                          ],
+                      "references":  [
+                                         "CRYPTOGRAPH"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_HARDCODED_CRYPTO_MATERIAL",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "symmetric_encryption",
+                                                         "authenticated_encryption",
+                                                         "asymmetric_encryption",
+                                                         "key_derivation",
+                                                         "message_authentication"
+                                                     ],
+                                    "has_literal_role_in":  [
+                                                                "key",
+                                                                "iv",
+                                                                "nonce",
+                                                                "salt"
+                                                            ]
+                                },
+                      "risk":  "high",
+                      "priority":  88,
+                      "actionable":  true,
+                      "message":  "Literal key, IV, nonce, or salt material detected in a cryptographic operation.",
+                      "remediation":  "Load secrets from a managed secret store, generate IVs/nonces per operation, and use unique random salts for KDF/password hashing.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-321"
+                                          ],
+                      "references":  [
+                                         "CWE-321"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_CBC_STATIC_IV",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "mode_in":  [
+                                                    "CBC"
+                                                ],
+                                    "has_literal_role_in":  [
+                                                                "iv",
+                                                                "nonce"
+                                                            ]
+                                },
+                      "risk":  "high",
+                      "priority":  87,
+                      "actionable":  true,
+                      "message":  "CBC mode appears to use a literal IV/nonce value.",
+                      "remediation":  "Generate a fresh unpredictable IV for every encryption and authenticate the ciphertext, or migrate to AEAD such as GCM.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-329",
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-329",
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_AEAD_STATIC_NONCE",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "mode_in":  [
+                                                    "GCM",
+                                                    "CTR",
+                                                    "CCM",
+                                                    "EAX",
+                                                    "SIV"
+                                                ],
+                                    "has_literal_role_in":  [
+                                                                "iv",
+                                                                "nonce"
+                                                            ]
+                                },
+                      "risk":  "high",
+                      "priority":  86,
+                      "actionable":  true,
+                      "message":  "AEAD or stream-like mode appears to use a literal nonce/IV.",
+                      "remediation":  "Ensure each encryption uses a unique nonce/IV under the same key; never reuse GCM/CTR nonces.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-329"
+                                          ],
+                      "references":  [
+                                         "CWE-329"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_RSA_PKCS1V15_PADDING_CONTEXT",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "padding_in":  [
+                                                       "PKCS1v15"
+                                                   ]
+                                },
+                      "risk":  "high",
+                      "priority":  82,
+                      "actionable":  true,
+                      "message":  "RSA PKCS#1 v1.5 padding detected from call context.",
+                      "remediation":  "Prefer OAEP for RSA encryption and modern signature schemes such as PSS where applicable.",
+                      "confidence":  "high",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_TLS_CERT_VALIDATION_DISABLED",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "argument_contains_any":  [
+                                                                  "SSL_VERIFY_NONE",
+                                                                  "CERT_NONE",
+                                                                  "verify_mode = OpenSSL::SSL::VERIFY_NONE",
+                                                                  "rejectUnauthorized: false",
+                                                                  "rejectUnauthorized=false",
+                                                                  "InsecureSkipVerify: true",
+                                                                  "InsecureSkipVerify=true",
+                                                                  "TrustAll",
+                                                                  "NoopHostnameVerifier",
+                                                                  "ServerCertificateCustomValidationCallback"
+                                                              ]
+                                },
+                      "risk":  "critical",
+                      "priority":  96,
+                      "actionable":  true,
+                      "message":  "TLS certificate or hostname validation appears to be disabled.",
+                      "remediation":  "Keep certificate and hostname validation enabled; use pinned or private CAs instead of bypassing verification.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "low",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-295",
+                                              "NIST-SP-800-52r2"
+                                          ],
+                      "references":  [
+                                         "CWE-295",
+                                         "NIST-SP-800-52r2"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_WEAK_SIGNATURE_HASH_CONTEXT",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "digital_signature"
+                                                     ],
+                                    "argument_contains_any":  [
+                                                                  "MD5",
+                                                                  "SHA1",
+                                                                  "SHA-1",
+                                                                  "MD5with",
+                                                                  "SHA1with"
+                                                              ]
+                                },
+                      "risk":  "high",
+                      "priority":  84,
+                      "actionable":  true,
+                      "message":  "Digital signature context appears to use MD5 or SHA-1.",
+                      "remediation":  "Use SHA-256 or stronger signature schemes, or modern EdDSA/ECDSA profiles where appropriate.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_NON_AEAD_ENCRYPTION_REVIEW",
+                      "preconditions":  {
+
+                                        },
+                      "match":  {
+                                    "primitive_in":  [
+                                                         "symmetric_encryption"
+                                                     ],
+                                    "mode_not_in":  [
+                                                        "GCM",
+                                                        "CCM",
+                                                        "EAX",
+                                                        "SIV"
+                                                    ]
+                                },
+                      "risk":  "medium",
+                      "priority":  58,
+                      "actionable":  true,
+                      "message":  "Symmetric encryption is not using an AEAD mode based on available context.",
+                      "remediation":  "Prefer AEAD modes such as GCM/CCM/ChaCha20-Poly1305, or pair encryption with strong authentication.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  },
+                  {
+                      "id":  "KOTLIN_CBC_MISSING_AUTHENTICATION_CONTEXT",
+                      "preconditions":  {
+                                            "primitive_in":  [
+                                                                 "symmetric_encryption",
+                                                                 "cipher_mode"
+                                                             ]
+                                        },
+                      "match":  {
+                                    "mode_in":  [
+                                                    "CBC"
+                                                ],
+                                    "missing_companion_primitive":  [
+                                                                        "message_authentication",
+                                                                        "authenticated_encryption"
+                                                                    ]
+                                },
+                      "risk":  "medium",
+                      "priority":  79,
+                      "actionable":  true,
+                      "message":  "CBC mode is used without a nearby message authentication or AEAD companion context.",
+                      "remediation":  "Prefer AEAD modes such as AES-GCM or ChaCha20-Poly1305. If CBC is required, pair encryption with an independent MAC and verify before decrypting.",
+                      "confidence":  "medium",
+                      "false_positive_risk":  "medium",
+                      "severity_basis":  "Severity is based on algorithm strength, mode/padding safety, key material handling, protocol posture, and surrounding crypto context.",
+                      "compliance_tags":  [
+                                              "CWE-327",
+                                              "NIST-SP-800-131A"
+                                          ],
+                      "references":  [
+                                         "CWE-327",
+                                         "NIST-SP-800-131A"
+                                     ]
+                  }
+              ]
 }
