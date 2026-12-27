@@ -1,0 +1,811 @@
+{
+  "status": "assistant_source_inspection_not_reference_labels",
+  "analysis_model": "python-key-origin-subset-v0.2",
+  "independent_review": "pending",
+  "scope": "All 18 unresolved nominal development sites. Context proposals/excerpts, not ground truth, API-binding certification, feasible-path proofs or new origin claims. Sites share projects/functions and are not independent samples.",
+  "observations_sha256": "18652e6b798924482db16854d49c3ea14c5a37facfdbf5418455b21e6f1193e4",
+  "reserved_origin_analysis_executed": false,
+  "category_counts": {
+    "parameter_or_decoding_boundary": 3,
+    "unsupported_rng_api_and_effects": 1,
+    "password_derivation_context": 10,
+    "decrypted_input_material": 1,
+    "object_state_context": 3
+  },
+  "cases": [
+    {
+      "case_id": "matrix_nio:src/nio/crypto/attachments.py:71:17",
+      "source_sha256": "bf2a44c39dc1dc036418e70294dc5c5cb7bb9a9ed389b65f359c9ef389af7d0e",
+      "target": {
+        "file": "attachments.py",
+        "line": 71,
+        "column": 17,
+        "end_line": 71,
+        "end_column": 61
+      },
+      "proposed_context": "parameter_or_decoding_boundary",
+      "source_inspection_note": "byte_key is produced by a base64 decoder applied to the key parameter. This does not identify the upstream key origin.",
+      "proposed_next_step": "Retain a parameter-derived decoding context; require decoder contracts and caller evidence before recovering an origin.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "matrix_nio/src/nio/crypto/attachments.py",
+          "source_sha256": "bf2a44c39dc1dc036418e70294dc5c5cb7bb9a9ed389b65f359c9ef389af7d0e",
+          "start_line": 71,
+          "end_line": 71,
+          "role": "target call syntax",
+          "excerpt_sha256": "53f35eedf8264b4b753a5ed789e5ee140cc1e6416add1306ace466eb9a04c8fa",
+          "source_link": "https://github.com/matrix-nio/matrix-nio/blob/331c93ed3e9ca86e7444b4dfdf05086654842ace/src/nio/crypto/attachments.py#L71-L71"
+        },
+        {
+          "source": "matrix_nio/src/nio/crypto/attachments.py",
+          "source_sha256": "bf2a44c39dc1dc036418e70294dc5c5cb7bb9a9ed389b65f359c9ef389af7d0e",
+          "start_line": 33,
+          "end_line": 33,
+          "role": "function input",
+          "excerpt_sha256": "d60f6ac1f2040ff2cbc2d390d41d54021e48f4216d24c49751c0bd2e80b1cfc3",
+          "source_link": "https://github.com/matrix-nio/matrix-nio/blob/331c93ed3e9ca86e7444b4dfdf05086654842ace/src/nio/crypto/attachments.py#L33-L33"
+        },
+        {
+          "source": "matrix_nio/src/nio/crypto/attachments.py",
+          "source_sha256": "bf2a44c39dc1dc036418e70294dc5c5cb7bb9a9ed389b65f359c9ef389af7d0e",
+          "start_line": 56,
+          "end_line": 59,
+          "role": "key decoding",
+          "excerpt_sha256": "835e3feb0e2c87aef0554189837a60937e56fc29e6cb4bb597a914ad8b645c23",
+          "source_link": "https://github.com/matrix-nio/matrix-nio/blob/331c93ed3e9ca86e7444b4dfdf05086654842ace/src/nio/crypto/attachments.py#L56-L59"
+        }
+      ]
+    },
+    {
+      "case_id": "matrix_nio:src/nio/crypto/attachments.py:123:13",
+      "source_sha256": "bf2a44c39dc1dc036418e70294dc5c5cb7bb9a9ed389b65f359c9ef389af7d0e",
+      "target": {
+        "file": "attachments.py",
+        "line": 123,
+        "column": 13,
+        "end_line": 123,
+        "end_column": 52
+      },
+      "proposed_context": "unsupported_rng_api_and_effects",
+      "source_inspection_note": "The local assignment uses Random.new().read(32). The current origin model recognizes os.urandom/secrets.token_bytes and has additional effect/annotation barriers here.",
+      "proposed_next_step": "Validate the nominal Crypto.Random object/read contract and independently narrow the unrelated effect barriers; do not bypass them on spelling alone.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "matrix_nio/src/nio/crypto/attachments.py",
+          "source_sha256": "bf2a44c39dc1dc036418e70294dc5c5cb7bb9a9ed389b65f359c9ef389af7d0e",
+          "start_line": 123,
+          "end_line": 123,
+          "role": "target call syntax",
+          "excerpt_sha256": "31c68d038d5f95822ecec401bed1203b938704e7bd1e6611734440f039973897",
+          "source_link": "https://github.com/matrix-nio/matrix-nio/blob/331c93ed3e9ca86e7444b4dfdf05086654842ace/src/nio/crypto/attachments.py#L123-L123"
+        },
+        {
+          "source": "matrix_nio/src/nio/crypto/attachments.py",
+          "source_sha256": "bf2a44c39dc1dc036418e70294dc5c5cb7bb9a9ed389b65f359c9ef389af7d0e",
+          "start_line": 117,
+          "end_line": 123,
+          "role": "local construction and counter context",
+          "excerpt_sha256": "1bd22ba3113b9102db2998e1b941397fa7f976397df214c0d199b0333990bad2",
+          "source_link": "https://github.com/matrix-nio/matrix-nio/blob/331c93ed3e9ca86e7444b4dfdf05086654842ace/src/nio/crypto/attachments.py#L117-L123"
+        }
+      ]
+    },
+    {
+      "case_id": "matrix_nio:src/nio/crypto/key_export.py:87:13",
+      "source_sha256": "284813134f2c3b5bc8dbb06a1e3713bfbf86f761c4d243df542e6c4122dde630",
+      "target": {
+        "file": "key_export.py",
+        "line": 87,
+        "column": 13,
+        "end_line": 87,
+        "end_column": 56
+      },
+      "proposed_context": "password_derivation_context",
+      "source_inspection_note": "aes_key is a slice of a PBKDF2 call using the passphrase parameter. A random salt or IV is not proof of a directly random key.",
+      "proposed_next_step": "Represent the construction/slice context separately from ultimate input origin; explicit derivation contracts and path-aware binding remain work.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "matrix_nio/src/nio/crypto/key_export.py",
+          "source_sha256": "284813134f2c3b5bc8dbb06a1e3713bfbf86f761c4d243df542e6c4122dde630",
+          "start_line": 87,
+          "end_line": 87,
+          "role": "target call syntax",
+          "excerpt_sha256": "4b8f96c75e1eaaeb9d2453f9514732a08abbaf23d1ce7b1711189dac0beae9aa",
+          "source_link": "https://github.com/matrix-nio/matrix-nio/blob/331c93ed3e9ca86e7444b4dfdf05086654842ace/src/nio/crypto/key_export.py#L87-L87"
+        },
+        {
+          "source": "matrix_nio/src/nio/crypto/key_export.py",
+          "source_sha256": "284813134f2c3b5bc8dbb06a1e3713bfbf86f761c4d243df542e6c4122dde630",
+          "start_line": 74,
+          "end_line": 74,
+          "role": "function inputs",
+          "excerpt_sha256": "2873277b86fc2a1b3e3337ae0ca81878f3c7396be4b4e321d202a6cdc182fbf7",
+          "source_link": "https://github.com/matrix-nio/matrix-nio/blob/331c93ed3e9ca86e7444b4dfdf05086654842ace/src/nio/crypto/key_export.py#L74-L74"
+        },
+        {
+          "source": "matrix_nio/src/nio/crypto/key_export.py",
+          "source_sha256": "284813134f2c3b5bc8dbb06a1e3713bfbf86f761c4d243df542e6c4122dde630",
+          "start_line": 78,
+          "end_line": 80,
+          "role": "key derivation and slicing",
+          "excerpt_sha256": "3257036293df44666adaaf7a3638e02453d809fa5e0cdd5737b70e1f8da44fb7",
+          "source_link": "https://github.com/matrix-nio/matrix-nio/blob/331c93ed3e9ca86e7444b4dfdf05086654842ace/src/nio/crypto/key_export.py#L78-L80"
+        }
+      ]
+    },
+    {
+      "case_id": "matrix_nio:src/nio/crypto/key_export.py:132:13",
+      "source_sha256": "284813134f2c3b5bc8dbb06a1e3713bfbf86f761c4d243df542e6c4122dde630",
+      "target": {
+        "file": "key_export.py",
+        "line": 132,
+        "column": 13,
+        "end_line": 132,
+        "end_column": 56
+      },
+      "proposed_context": "password_derivation_context",
+      "source_inspection_note": "aes_key is a slice of a PBKDF2 call using the passphrase parameter. A random salt or IV is not proof of a directly random key.",
+      "proposed_next_step": "Represent the construction/slice context separately from ultimate input origin; explicit derivation contracts and path-aware binding remain work.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "matrix_nio/src/nio/crypto/key_export.py",
+          "source_sha256": "284813134f2c3b5bc8dbb06a1e3713bfbf86f761c4d243df542e6c4122dde630",
+          "start_line": 132,
+          "end_line": 132,
+          "role": "target call syntax",
+          "excerpt_sha256": "4b8f96c75e1eaaeb9d2453f9514732a08abbaf23d1ce7b1711189dac0beae9aa",
+          "source_link": "https://github.com/matrix-nio/matrix-nio/blob/331c93ed3e9ca86e7444b4dfdf05086654842ace/src/nio/crypto/key_export.py#L132-L132"
+        },
+        {
+          "source": "matrix_nio/src/nio/crypto/key_export.py",
+          "source_sha256": "284813134f2c3b5bc8dbb06a1e3713bfbf86f761c4d243df542e6c4122dde630",
+          "start_line": 105,
+          "end_line": 105,
+          "role": "function inputs",
+          "excerpt_sha256": "15bb17d7b75bdb07288d55fb592e96d0ebddb57db78cf642c1a89e228246f720",
+          "source_link": "https://github.com/matrix-nio/matrix-nio/blob/331c93ed3e9ca86e7444b4dfdf05086654842ace/src/nio/crypto/key_export.py#L105-L105"
+        },
+        {
+          "source": "matrix_nio/src/nio/crypto/key_export.py",
+          "source_sha256": "284813134f2c3b5bc8dbb06a1e3713bfbf86f761c4d243df542e6c4122dde630",
+          "start_line": 122,
+          "end_line": 124,
+          "role": "key derivation and slicing",
+          "excerpt_sha256": "3257036293df44666adaaf7a3638e02453d809fa5e0cdd5737b70e1f8da44fb7",
+          "source_link": "https://github.com/matrix-nio/matrix-nio/blob/331c93ed3e9ca86e7444b4dfdf05086654842ace/src/nio/crypto/key_export.py#L122-L124"
+        }
+      ]
+    },
+    {
+      "case_id": "pyaescrypt:pyAesCrypt/crypto.py:144:21",
+      "source_sha256": "a6e0140577c4163e7db480188d55d600563c6ac86a55ed665a6447bf64eaf0c6",
+      "target": {
+        "file": "crypto.py",
+        "line": 144,
+        "column": 21,
+        "end_line": 144,
+        "end_column": 40
+      },
+      "proposed_context": "password_derivation_context",
+      "source_inspection_note": "key is assigned from stretch(passw, iv1); the source-visible helper iterates hashing over password-derived bytes and state. Its return origin is not modeled.",
+      "proposed_next_step": "Keep the helper-return boundary/derivation context without promoting salt randomness; a derivation representation and stronger helper semantics would be needed.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "pyaescrypt/pyAesCrypt/crypto.py",
+          "source_sha256": "a6e0140577c4163e7db480188d55d600563c6ac86a55ed665a6447bf64eaf0c6",
+          "start_line": 144,
+          "end_line": 144,
+          "role": "target call syntax",
+          "excerpt_sha256": "fab69cfaab72ce027a0de0491bd7270405a31254fc31f46b8d6be47e5a1a1962",
+          "source_link": "https://github.com/marcobellaccini/pyAesCrypt/blob/13a188f8799306ad9034167bf0bc0489319db274/pyAesCrypt/crypto.py#L144-L144"
+        },
+        {
+          "source": "pyaescrypt/pyAesCrypt/crypto.py",
+          "source_sha256": "a6e0140577c4163e7db480188d55d600563c6ac86a55ed665a6447bf64eaf0c6",
+          "start_line": 128,
+          "end_line": 128,
+          "role": "local helper call",
+          "excerpt_sha256": "4ba119d11757d2be5898afcb9ee2dc99c9c66d19c9c2616dfc99d8e14bd6ff7d",
+          "source_link": "https://github.com/marcobellaccini/pyAesCrypt/blob/13a188f8799306ad9034167bf0bc0489319db274/pyAesCrypt/crypto.py#L128-L128"
+        },
+        {
+          "source": "pyaescrypt/pyAesCrypt/crypto.py",
+          "source_sha256": "a6e0140577c4163e7db480188d55d600563c6ac86a55ed665a6447bf64eaf0c6",
+          "start_line": 61,
+          "end_line": 72,
+          "role": "source-visible helper body",
+          "excerpt_sha256": "4324abe0869f9be3911b1f3741e4e0ab24da8f7d0ec589078dfcb4decf626668",
+          "source_link": "https://github.com/marcobellaccini/pyAesCrypt/blob/13a188f8799306ad9034167bf0bc0489319db274/pyAesCrypt/crypto.py#L61-L72"
+        }
+      ]
+    },
+    {
+      "case_id": "pyaescrypt:pyAesCrypt/crypto.py:359:21",
+      "source_sha256": "a6e0140577c4163e7db480188d55d600563c6ac86a55ed665a6447bf64eaf0c6",
+      "target": {
+        "file": "crypto.py",
+        "line": 359,
+        "column": 21,
+        "end_line": 359,
+        "end_column": 40
+      },
+      "proposed_context": "password_derivation_context",
+      "source_inspection_note": "key is assigned from stretch(passw, iv1); the source-visible helper iterates hashing over password-derived bytes and state. Its return origin is not modeled.",
+      "proposed_next_step": "Keep the helper-return boundary/derivation context without promoting salt randomness; a derivation representation and stronger helper semantics would be needed.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "pyaescrypt/pyAesCrypt/crypto.py",
+          "source_sha256": "a6e0140577c4163e7db480188d55d600563c6ac86a55ed665a6447bf64eaf0c6",
+          "start_line": 359,
+          "end_line": 359,
+          "role": "target call syntax",
+          "excerpt_sha256": "fab69cfaab72ce027a0de0491bd7270405a31254fc31f46b8d6be47e5a1a1962",
+          "source_link": "https://github.com/marcobellaccini/pyAesCrypt/blob/13a188f8799306ad9034167bf0bc0489319db274/pyAesCrypt/crypto.py#L359-L359"
+        },
+        {
+          "source": "pyaescrypt/pyAesCrypt/crypto.py",
+          "source_sha256": "a6e0140577c4163e7db480188d55d600563c6ac86a55ed665a6447bf64eaf0c6",
+          "start_line": 338,
+          "end_line": 338,
+          "role": "local helper call",
+          "excerpt_sha256": "4ba119d11757d2be5898afcb9ee2dc99c9c66d19c9c2616dfc99d8e14bd6ff7d",
+          "source_link": "https://github.com/marcobellaccini/pyAesCrypt/blob/13a188f8799306ad9034167bf0bc0489319db274/pyAesCrypt/crypto.py#L338-L338"
+        },
+        {
+          "source": "pyaescrypt/pyAesCrypt/crypto.py",
+          "source_sha256": "a6e0140577c4163e7db480188d55d600563c6ac86a55ed665a6447bf64eaf0c6",
+          "start_line": 61,
+          "end_line": 72,
+          "role": "source-visible helper body",
+          "excerpt_sha256": "4324abe0869f9be3911b1f3741e4e0ab24da8f7d0ec589078dfcb4decf626668",
+          "source_link": "https://github.com/marcobellaccini/pyAesCrypt/blob/13a188f8799306ad9034167bf0bc0489319db274/pyAesCrypt/crypto.py#L61-L72"
+        }
+      ]
+    },
+    {
+      "case_id": "pyaescrypt:pyAesCrypt/crypto.py:370:21",
+      "source_sha256": "a6e0140577c4163e7db480188d55d600563c6ac86a55ed665a6447bf64eaf0c6",
+      "target": {
+        "file": "crypto.py",
+        "line": 370,
+        "column": 21,
+        "end_line": 370,
+        "end_column": 43
+      },
+      "proposed_context": "decrypted_input_material",
+      "source_inspection_note": "intKey is sliced from iv_key, which is produced by decryptor update/finalize on input material. The corresponding encryption routine does not prove the origin of every accepted file.",
+      "proposed_next_step": "Preserve recovered-input/decryption context and input provenance; do not infer CSPRNG ancestry by assuming an encrypt/decrypt round trip.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "pyaescrypt/pyAesCrypt/crypto.py",
+          "source_sha256": "a6e0140577c4163e7db480188d55d600563c6ac86a55ed665a6447bf64eaf0c6",
+          "start_line": 370,
+          "end_line": 370,
+          "role": "target call syntax",
+          "excerpt_sha256": "a544e3488d75405a41cead91be6dde764c6bf77bda2d5e6bbe58c0ef259d6532",
+          "source_link": "https://github.com/marcobellaccini/pyAesCrypt/blob/13a188f8799306ad9034167bf0bc0489319db274/pyAesCrypt/crypto.py#L370-L370"
+        },
+        {
+          "source": "pyaescrypt/pyAesCrypt/crypto.py",
+          "source_sha256": "a6e0140577c4163e7db480188d55d600563c6ac86a55ed665a6447bf64eaf0c6",
+          "start_line": 340,
+          "end_line": 343,
+          "role": "input reading",
+          "excerpt_sha256": "ca16e0bea8da09d2d8d365272b663ca7e59df2b0b180943d1769c3e881b75bc8",
+          "source_link": "https://github.com/marcobellaccini/pyAesCrypt/blob/13a188f8799306ad9034167bf0bc0489319db274/pyAesCrypt/crypto.py#L340-L343"
+        },
+        {
+          "source": "pyaescrypt/pyAesCrypt/crypto.py",
+          "source_sha256": "a6e0140577c4163e7db480188d55d600563c6ac86a55ed665a6447bf64eaf0c6",
+          "start_line": 362,
+          "end_line": 370,
+          "role": "decryption result and key slicing",
+          "excerpt_sha256": "3e38170401887afd6c0fede5f649d418a2a907764d033e484a85dfe7bab12d2a",
+          "source_link": "https://github.com/marcobellaccini/pyAesCrypt/blob/13a188f8799306ad9034167bf0bc0489319db274/pyAesCrypt/crypto.py#L362-L370"
+        }
+      ]
+    },
+    {
+      "case_id": "secretstorage:secretstorage/util.py:139:10",
+      "source_sha256": "27fb5961725356fef911216ebca62396d89d36bb7b7db4418703340b4f2a6cb8",
+      "target": {
+        "file": "util.py",
+        "line": 139,
+        "column": 10,
+        "end_line": 139,
+        "end_column": 41
+      },
+      "proposed_context": "object_state_context",
+      "source_inspection_note": "The key is an attribute of a session object. The acquired Session implementation contains a shared-secret/HMAC-derived assignment, but its presence alone does not prove the receiver identity at this target.",
+      "proposed_next_step": "Add receiver-sensitive state/caller analysis with explicit alias/lifecycle assumptions; retain the field boundary until the relation is supported.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "secretstorage/secretstorage/util.py",
+          "source_sha256": "27fb5961725356fef911216ebca62396d89d36bb7b7db4418703340b4f2a6cb8",
+          "start_line": 139,
+          "end_line": 139,
+          "role": "target call syntax",
+          "excerpt_sha256": "c2f01906eccd6d8d90d224b7388d5d71fcb4af14e985e8f1e6ccaf2f0f28e768",
+          "source_link": "https://github.com/mitya57/secretstorage/blob/ac7bd14bb8a95cb1eb9185dfee056ec850ff50ca/secretstorage/util.py#L139-L139"
+        },
+        {
+          "source": "secretstorage/secretstorage/util.py",
+          "source_sha256": "27fb5961725356fef911216ebca62396d89d36bb7b7db4418703340b4f2a6cb8",
+          "start_line": 134,
+          "end_line": 139,
+          "role": "object use context",
+          "excerpt_sha256": "1a528dde75795c014dfd861e18ede37ca9b9eafe2ccfa503fd6d3742db737f5b",
+          "source_link": "https://github.com/mitya57/secretstorage/blob/ac7bd14bb8a95cb1eb9185dfee056ec850ff50ca/secretstorage/util.py#L134-L139"
+        },
+        {
+          "source": "secretstorage/secretstorage/dhcrypto.py",
+          "source_sha256": "55d4dbfabc7025c3a5b16153e1ad2fac5b9d0cc76181ab13483e2a4ebddb1e7f",
+          "start_line": 41,
+          "end_line": 50,
+          "role": "possible Session producer, not a proven receiver edge",
+          "excerpt_sha256": "0af7a6c3763ea3804777e74968ba1dbffcc3af17e8b711fe889b980c7a4975ed",
+          "source_link": "https://github.com/mitya57/secretstorage/blob/ac7bd14bb8a95cb1eb9185dfee056ec850ff50ca/secretstorage/dhcrypto.py#L41-L50"
+        }
+      ]
+    },
+    {
+      "case_id": "secretstorage:secretstorage/item.py:115:14",
+      "source_sha256": "6fb16519c5849830b5cdf10288ce79ac9d707b687af3836c55991652657fcc37",
+      "target": {
+        "file": "item.py",
+        "line": 115,
+        "column": 14,
+        "end_line": 115,
+        "end_column": 50
+      },
+      "proposed_context": "object_state_context",
+      "source_inspection_note": "The key is an attribute of a session object. The acquired Session implementation contains a shared-secret/HMAC-derived assignment, but its presence alone does not prove the receiver identity at this target.",
+      "proposed_next_step": "Add receiver-sensitive state/caller analysis with explicit alias/lifecycle assumptions; retain the field boundary until the relation is supported.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "secretstorage/secretstorage/item.py",
+          "source_sha256": "6fb16519c5849830b5cdf10288ce79ac9d707b687af3836c55991652657fcc37",
+          "start_line": 115,
+          "end_line": 115,
+          "role": "target call syntax",
+          "excerpt_sha256": "a305e4e365c5a83560661783fbd81f173792c83fa691afd334cc21edd03a1c1b",
+          "source_link": "https://github.com/mitya57/secretstorage/blob/ac7bd14bb8a95cb1eb9185dfee056ec850ff50ca/secretstorage/item.py#L115-L115"
+        },
+        {
+          "source": "secretstorage/secretstorage/item.py",
+          "source_sha256": "6fb16519c5849830b5cdf10288ce79ac9d707b687af3836c55991652657fcc37",
+          "start_line": 110,
+          "end_line": 115,
+          "role": "object use context",
+          "excerpt_sha256": "cecb428d1ecd750d5f1becdf3d04dab3d0597849fda4b3d339517e2f0496c996",
+          "source_link": "https://github.com/mitya57/secretstorage/blob/ac7bd14bb8a95cb1eb9185dfee056ec850ff50ca/secretstorage/item.py#L110-L115"
+        },
+        {
+          "source": "secretstorage/secretstorage/dhcrypto.py",
+          "source_sha256": "55d4dbfabc7025c3a5b16153e1ad2fac5b9d0cc76181ab13483e2a4ebddb1e7f",
+          "start_line": 41,
+          "end_line": 50,
+          "role": "possible Session producer, not a proven receiver edge",
+          "excerpt_sha256": "0af7a6c3763ea3804777e74968ba1dbffcc3af17e8b711fe889b980c7a4975ed",
+          "source_link": "https://github.com/mitya57/secretstorage/blob/ac7bd14bb8a95cb1eb9185dfee056ec850ff50ca/secretstorage/dhcrypto.py#L41-L50"
+        }
+      ]
+    },
+    {
+      "case_id": "ansible:lib/ansible/parsing/vault/__init__.py:1165:26",
+      "source_sha256": "22f1f7597eaa617b250c8717f679734b801b29ef25033f4225620f32797bf849",
+      "target": {
+        "file": "__init__.py",
+        "line": 1165,
+        "column": 26,
+        "end_line": 1165,
+        "end_column": 48
+      },
+      "proposed_context": "parameter_or_decoding_boundary",
+      "source_inspection_note": "The AES constructor receives b_key1 as a method parameter. Same-file callers obtain tuples from _gen_key_initctr; this is possible caller context, not proof covering every invocation.",
+      "proposed_next_step": "Support method/class dispatch and tuple actual/formal bindings before projecting a caller-derived construction onto this parameter.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "ansible/lib/ansible/parsing/vault/__init__.py",
+          "source_sha256": "22f1f7597eaa617b250c8717f679734b801b29ef25033f4225620f32797bf849",
+          "start_line": 1165,
+          "end_line": 1165,
+          "role": "target call syntax",
+          "excerpt_sha256": "0eed4a0e98b8642d9dfbdc44f27d16f83d827248590cf5aa14d8ee366a24e7b3",
+          "source_link": "https://github.com/ansible/ansible/blob/5186cff137018276877e2e6c24e669ec46098d2a/lib/ansible/parsing/vault/__init__.py#L1165-L1165"
+        },
+        {
+          "source": "ansible/lib/ansible/parsing/vault/__init__.py",
+          "source_sha256": "22f1f7597eaa617b250c8717f679734b801b29ef25033f4225620f32797bf849",
+          "start_line": 1164,
+          "end_line": 1164,
+          "role": "method parameter boundary",
+          "excerpt_sha256": "575f3e2ddbd0f3c084960e1a64b49f3c449d8fd23443d306bcc67903bdb11690",
+          "source_link": "https://github.com/ansible/ansible/blob/5186cff137018276877e2e6c24e669ec46098d2a/lib/ansible/parsing/vault/__init__.py#L1164-L1164"
+        },
+        {
+          "source": "ansible/lib/ansible/parsing/vault/__init__.py",
+          "source_sha256": "22f1f7597eaa617b250c8717f679734b801b29ef25033f4225620f32797bf849",
+          "start_line": 1199,
+          "end_line": 1202,
+          "role": "possible same-file caller",
+          "excerpt_sha256": "41753d50cfb56df106175bd77e469bf609601ad233af30c04b3367e5b6a9f309",
+          "source_link": "https://github.com/ansible/ansible/blob/5186cff137018276877e2e6c24e669ec46098d2a/lib/ansible/parsing/vault/__init__.py#L1199-L1202"
+        },
+        {
+          "source": "ansible/lib/ansible/parsing/vault/__init__.py",
+          "source_sha256": "22f1f7597eaa617b250c8717f679734b801b29ef25033f4225620f32797bf849",
+          "start_line": 1133,
+          "end_line": 1161,
+          "role": "source-visible derivation helper context",
+          "excerpt_sha256": "ec8db1490f3a0439f020a83598fb39ae9606aae762c998d3bc524ff87536cb80",
+          "source_link": "https://github.com/ansible/ansible/blob/5186cff137018276877e2e6c24e669ec46098d2a/lib/ansible/parsing/vault/__init__.py#L1133-L1161"
+        }
+      ]
+    },
+    {
+      "case_id": "ansible:lib/ansible/parsing/vault/__init__.py:1223:26",
+      "source_sha256": "22f1f7597eaa617b250c8717f679734b801b29ef25033f4225620f32797bf849",
+      "target": {
+        "file": "__init__.py",
+        "line": 1223,
+        "column": 26,
+        "end_line": 1223,
+        "end_column": 48
+      },
+      "proposed_context": "parameter_or_decoding_boundary",
+      "source_inspection_note": "The AES constructor receives b_key1 as a method parameter. Same-file callers obtain tuples from _gen_key_initctr; this is possible caller context, not proof covering every invocation.",
+      "proposed_next_step": "Support method/class dispatch and tuple actual/formal bindings before projecting a caller-derived construction onto this parameter.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "ansible/lib/ansible/parsing/vault/__init__.py",
+          "source_sha256": "22f1f7597eaa617b250c8717f679734b801b29ef25033f4225620f32797bf849",
+          "start_line": 1223,
+          "end_line": 1223,
+          "role": "target call syntax",
+          "excerpt_sha256": "0eed4a0e98b8642d9dfbdc44f27d16f83d827248590cf5aa14d8ee366a24e7b3",
+          "source_link": "https://github.com/ansible/ansible/blob/5186cff137018276877e2e6c24e669ec46098d2a/lib/ansible/parsing/vault/__init__.py#L1223-L1223"
+        },
+        {
+          "source": "ansible/lib/ansible/parsing/vault/__init__.py",
+          "source_sha256": "22f1f7597eaa617b250c8717f679734b801b29ef25033f4225620f32797bf849",
+          "start_line": 1213,
+          "end_line": 1213,
+          "role": "method parameter boundary",
+          "excerpt_sha256": "3c1338ff716cbc85f4bb6ed4a15c1d70251f516a9f2e70fac39e6b22283a4585",
+          "source_link": "https://github.com/ansible/ansible/blob/5186cff137018276877e2e6c24e669ec46098d2a/lib/ansible/parsing/vault/__init__.py#L1213-L1213"
+        },
+        {
+          "source": "ansible/lib/ansible/parsing/vault/__init__.py",
+          "source_sha256": "22f1f7597eaa617b250c8717f679734b801b29ef25033f4225620f32797bf849",
+          "start_line": 1262,
+          "end_line": 1265,
+          "role": "possible same-file caller",
+          "excerpt_sha256": "97b043524749d3e0ad79a011effb624d1081108b4308c7a499c563d13711b5d1",
+          "source_link": "https://github.com/ansible/ansible/blob/5186cff137018276877e2e6c24e669ec46098d2a/lib/ansible/parsing/vault/__init__.py#L1262-L1265"
+        },
+        {
+          "source": "ansible/lib/ansible/parsing/vault/__init__.py",
+          "source_sha256": "22f1f7597eaa617b250c8717f679734b801b29ef25033f4225620f32797bf849",
+          "start_line": 1133,
+          "end_line": 1161,
+          "role": "source-visible derivation helper context",
+          "excerpt_sha256": "ec8db1490f3a0439f020a83598fb39ae9606aae762c998d3bc524ff87536cb80",
+          "source_link": "https://github.com/ansible/ansible/blob/5186cff137018276877e2e6c24e669ec46098d2a/lib/ansible/parsing/vault/__init__.py#L1133-L1161"
+        }
+      ]
+    },
+    {
+      "case_id": "paramiko:paramiko/pkey.py:727:16",
+      "source_sha256": "e4fab624de858065ce25a8f85337c44cd84a8af3c2149775b11159eda7736df7",
+      "target": {
+        "file": "pkey.py",
+        "line": 727,
+        "column": 16,
+        "end_line": 727,
+        "end_column": 35
+      },
+      "proposed_context": "password_derivation_context",
+      "source_inspection_note": "key is sliced from key_iv assigned by bcrypt.kdf with password/salt inputs in the encrypted-key branch.",
+      "proposed_next_step": "Model the branch, imported derivation contract and slice provenance separately from the unknown password origin.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "paramiko/paramiko/pkey.py",
+          "source_sha256": "e4fab624de858065ce25a8f85337c44cd84a8af3c2149775b11159eda7736df7",
+          "start_line": 727,
+          "end_line": 727,
+          "role": "target call syntax",
+          "excerpt_sha256": "8f3cf04f561459ac02907fd6db1ebd81f1342cf898fc7b8597bae3575712f761",
+          "source_link": "https://github.com/paramiko/paramiko/blob/0e9ccb91e0f9a68f2587233d523ad7fe46e730fe/paramiko/pkey.py#L727-L727"
+        },
+        {
+          "source": "paramiko/paramiko/pkey.py",
+          "source_sha256": "e4fab624de858065ce25a8f85337c44cd84a8af3c2149775b11159eda7736df7",
+          "start_line": 713,
+          "end_line": 723,
+          "role": "derivation call and slicing",
+          "excerpt_sha256": "eeda8a54369dad98609c0ca39b25978d7b04cee8fa29cb38266091eff7a2c9dc",
+          "source_link": "https://github.com/paramiko/paramiko/blob/0e9ccb91e0f9a68f2587233d523ad7fe46e730fe/paramiko/pkey.py#L713-L723"
+        }
+      ]
+    },
+    {
+      "case_id": "pycryptodome:lib/Crypto/IO/PEM.py:155:21",
+      "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+      "target": {
+        "file": "PEM.py",
+        "line": 155,
+        "column": 21,
+        "end_line": 155,
+        "end_column": 53
+      },
+      "proposed_context": "password_derivation_context",
+      "source_inspection_note": "key is assigned by _EVP_BytesToKey(passphrase, salt[:8], size). The helper source hashes data/salt and slices the concatenated results.",
+      "proposed_next_step": "A same-file helper/caller path plus a derivation representation is needed; a random-looking salt is not a direct-RNG key proof.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "pycryptodome/lib/Crypto/IO/PEM.py",
+          "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+          "start_line": 155,
+          "end_line": 155,
+          "role": "target call syntax",
+          "excerpt_sha256": "d0420a2256dbade5338ad36a2d70387fd6f08b2568c5a184c50a027962ea69a8",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/IO/PEM.py#L155-L155"
+        },
+        {
+          "source": "pycryptodome/lib/Crypto/IO/PEM.py",
+          "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+          "start_line": 154,
+          "end_line": 155,
+          "role": "branch-local assignment",
+          "excerpt_sha256": "f95ac181bdce8243c6388e4c736060f1da8b96c668659692ec995d9d260da9e1",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/IO/PEM.py#L154-L155"
+        },
+        {
+          "source": "pycryptodome/lib/Crypto/IO/PEM.py",
+          "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+          "start_line": 86,
+          "end_line": 92,
+          "role": "source-visible helper implementation",
+          "excerpt_sha256": "5cb33d04d8f18ba314a7e34fa6d7b93a9b5533a8421d0fbc4676db4ff833795c",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/IO/PEM.py#L86-L92"
+        }
+      ]
+    },
+    {
+      "case_id": "pycryptodome:lib/Crypto/IO/PEM.py:158:21",
+      "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+      "target": {
+        "file": "PEM.py",
+        "line": 158,
+        "column": 21,
+        "end_line": 158,
+        "end_column": 53
+      },
+      "proposed_context": "password_derivation_context",
+      "source_inspection_note": "key is assigned by _EVP_BytesToKey(passphrase, salt[:8], size). The helper source hashes data/salt and slices the concatenated results.",
+      "proposed_next_step": "A same-file helper/caller path plus a derivation representation is needed; a random-looking salt is not a direct-RNG key proof.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "pycryptodome/lib/Crypto/IO/PEM.py",
+          "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+          "start_line": 158,
+          "end_line": 158,
+          "role": "target call syntax",
+          "excerpt_sha256": "d0420a2256dbade5338ad36a2d70387fd6f08b2568c5a184c50a027962ea69a8",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/IO/PEM.py#L158-L158"
+        },
+        {
+          "source": "pycryptodome/lib/Crypto/IO/PEM.py",
+          "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+          "start_line": 157,
+          "end_line": 158,
+          "role": "branch-local assignment",
+          "excerpt_sha256": "1a02cf862b8edbdd1355681c514b0f63f6dd1f0ae81dac3e6c6940ad0b97cf9e",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/IO/PEM.py#L157-L158"
+        },
+        {
+          "source": "pycryptodome/lib/Crypto/IO/PEM.py",
+          "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+          "start_line": 86,
+          "end_line": 92,
+          "role": "source-visible helper implementation",
+          "excerpt_sha256": "5cb33d04d8f18ba314a7e34fa6d7b93a9b5533a8421d0fbc4676db4ff833795c",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/IO/PEM.py#L86-L92"
+        }
+      ]
+    },
+    {
+      "case_id": "pycryptodome:lib/Crypto/IO/PEM.py:161:21",
+      "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+      "target": {
+        "file": "PEM.py",
+        "line": 161,
+        "column": 21,
+        "end_line": 161,
+        "end_column": 53
+      },
+      "proposed_context": "password_derivation_context",
+      "source_inspection_note": "key is assigned by _EVP_BytesToKey(passphrase, salt[:8], size). The helper source hashes data/salt and slices the concatenated results.",
+      "proposed_next_step": "A same-file helper/caller path plus a derivation representation is needed; a random-looking salt is not a direct-RNG key proof.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "pycryptodome/lib/Crypto/IO/PEM.py",
+          "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+          "start_line": 161,
+          "end_line": 161,
+          "role": "target call syntax",
+          "excerpt_sha256": "d0420a2256dbade5338ad36a2d70387fd6f08b2568c5a184c50a027962ea69a8",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/IO/PEM.py#L161-L161"
+        },
+        {
+          "source": "pycryptodome/lib/Crypto/IO/PEM.py",
+          "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+          "start_line": 160,
+          "end_line": 161,
+          "role": "branch-local assignment",
+          "excerpt_sha256": "df96a078aaf93ee7593977820d2230ad13794bdafca181984a0d722998529357",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/IO/PEM.py#L160-L161"
+        },
+        {
+          "source": "pycryptodome/lib/Crypto/IO/PEM.py",
+          "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+          "start_line": 86,
+          "end_line": 92,
+          "role": "source-visible helper implementation",
+          "excerpt_sha256": "5cb33d04d8f18ba314a7e34fa6d7b93a9b5533a8421d0fbc4676db4ff833795c",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/IO/PEM.py#L86-L92"
+        }
+      ]
+    },
+    {
+      "case_id": "pycryptodome:lib/Crypto/IO/PEM.py:164:21",
+      "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+      "target": {
+        "file": "PEM.py",
+        "line": 164,
+        "column": 21,
+        "end_line": 164,
+        "end_column": 59
+      },
+      "proposed_context": "password_derivation_context",
+      "source_inspection_note": "key is assigned by _EVP_BytesToKey(passphrase, salt[:8], size). The helper source hashes data/salt and slices the concatenated results.",
+      "proposed_next_step": "A same-file helper/caller path plus a derivation representation is needed; a random-looking salt is not a direct-RNG key proof.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "pycryptodome/lib/Crypto/IO/PEM.py",
+          "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+          "start_line": 164,
+          "end_line": 164,
+          "role": "target call syntax",
+          "excerpt_sha256": "4a819a22d2f4be9cc788cafd956debd0e7b8773c770ecaa86fa0f642733fec6a",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/IO/PEM.py#L164-L164"
+        },
+        {
+          "source": "pycryptodome/lib/Crypto/IO/PEM.py",
+          "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+          "start_line": 163,
+          "end_line": 164,
+          "role": "branch-local assignment",
+          "excerpt_sha256": "0ebdff64abed99c3db845a7211205273a6a9cae5a382b64e582a734684309189",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/IO/PEM.py#L163-L164"
+        },
+        {
+          "source": "pycryptodome/lib/Crypto/IO/PEM.py",
+          "source_sha256": "dfed992b76ddfa5868a83cedf54b5b4a4a8b6d5be79544275aeb2fbef8fbeaad",
+          "start_line": 86,
+          "end_line": 92,
+          "role": "source-visible helper implementation",
+          "excerpt_sha256": "5cb33d04d8f18ba314a7e34fa6d7b93a9b5533a8421d0fbc4676db4ff833795c",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/IO/PEM.py#L86-L92"
+        }
+      ]
+    },
+    {
+      "case_id": "pycryptodome:lib/Crypto/Protocol/HPKE.py:313:21",
+      "source_sha256": "5e94dd27c809d9da17b5663e2df8a8f0e4e4689935d5131d68295847d090dcf9",
+      "target": {
+        "file": "HPKE.py",
+        "line": 313,
+        "column": 21,
+        "end_line": 313,
+        "end_column": 84
+      },
+      "proposed_context": "object_state_context",
+      "source_inspection_note": "The target reads self._key. Constructor assignment and _key_schedule/_labeled_expand bodies are visible, but receiver state and lifecycle are not recovered by this model.",
+      "proposed_next_step": "Establish receiver-sensitive constructor-to-use and labeled-expansion evidence before making a key-origin claim.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "pycryptodome/lib/Crypto/Protocol/HPKE.py",
+          "source_sha256": "5e94dd27c809d9da17b5663e2df8a8f0e4e4689935d5131d68295847d090dcf9",
+          "start_line": 313,
+          "end_line": 313,
+          "role": "target call syntax",
+          "excerpt_sha256": "8df8dbaf53c3f9323c268cd2cd46277542979b1589fc039907969477adf4227b",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/Protocol/HPKE.py#L313-L313"
+        },
+        {
+          "source": "pycryptodome/lib/Crypto/Protocol/HPKE.py",
+          "source_sha256": "5e94dd27c809d9da17b5663e2df8a8f0e4e4689935d5131d68295847d090dcf9",
+          "start_line": 169,
+          "end_line": 169,
+          "role": "constructor field assignment",
+          "excerpt_sha256": "20823401a91f8d386a534ea153ad47fbd420b9a3a6942d71ace7b4c0d1088a73",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/Protocol/HPKE.py#L169-L169"
+        },
+        {
+          "source": "pycryptodome/lib/Crypto/Protocol/HPKE.py",
+          "source_sha256": "5e94dd27c809d9da17b5663e2df8a8f0e4e4689935d5131d68295847d090dcf9",
+          "start_line": 280,
+          "end_line": 307,
+          "role": "possible key schedule producer",
+          "excerpt_sha256": "91248e1f598f4120c931e2c777484810183da4b60b1bcabe9cdf3145098edd9b",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/Protocol/HPKE.py#L280-L307"
+        }
+      ]
+    },
+    {
+      "case_id": "pycryptodome:lib/Crypto/PublicKey/_openssh.py:127:17",
+      "source_sha256": "15875a99dcf79f4cefb9e1ab6679ccafef0903f0c14b3b71ffec36552822cbe3",
+      "target": {
+        "file": "_openssh.py",
+        "line": 127,
+        "column": 17,
+        "end_line": 127,
+        "end_column": 98
+      },
+      "proposed_context": "password_derivation_context",
+      "source_inspection_note": "The constructor consumes a slice of result from _bcrypt_pbkdf(password, salt, iterations). The helper body is source-visible but outside the bounded return-origin subset.",
+      "proposed_next_step": "Represent the derived-value/slice chain and preserve unknown password ancestry rather than guessing a supported ultimate category.",
+      "reviewed_reference": null,
+      "evidence": [
+        {
+          "source": "pycryptodome/lib/Crypto/PublicKey/_openssh.py",
+          "source_sha256": "15875a99dcf79f4cefb9e1ab6679ccafef0903f0c14b3b71ffec36552822cbe3",
+          "start_line": 127,
+          "end_line": 127,
+          "role": "target call syntax",
+          "excerpt_sha256": "9dd83d761b9c6fd917eca18aaaf697a8cace1e3ec27ab18bdfabf6a1c78f928a",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/PublicKey/_openssh.py#L127-L127"
+        },
+        {
+          "source": "pycryptodome/lib/Crypto/PublicKey/_openssh.py",
+          "source_sha256": "15875a99dcf79f4cefb9e1ab6679ccafef0903f0c14b3b71ffec36552822cbe3",
+          "start_line": 124,
+          "end_line": 127,
+          "role": "derivation and key/IV slices",
+          "excerpt_sha256": "de13e5b969827e641b5ec2682011f93323b198637693d9aa9ab307f2bc006761",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/PublicKey/_openssh.py#L124-L127"
+        },
+        {
+          "source": "pycryptodome/lib/Crypto/PublicKey/_openssh.py",
+          "source_sha256": "15875a99dcf79f4cefb9e1ab6679ccafef0903f0c14b3b71ffec36552822cbe3",
+          "start_line": 47,
+          "end_line": 70,
+          "role": "source-visible helper implementation",
+          "excerpt_sha256": "87c375e6f8d05d77345a6cfeabd571ebb7ab02e8f1bb18cf5c15318c985db1d3",
+          "source_link": "https://github.com/legrandin/pycryptodome/blob/185a000ee0ba845383460e93448375cba03e1be8/lib/Crypto/PublicKey/_openssh.py#L47-L70"
+        }
+      ]
+    }
+  ],
+  "observation_fingerprint_encoding": "SHA-256 of record text with CRLF normalized to LF; evidence source fingerprints retain raw bytes.",
+  "excerpt_fingerprint_encoding": "SHA-256 of UTF-8 decoded source lines joined with LF, without a trailing newline; full-file source hashes retain raw bytes."
+}
